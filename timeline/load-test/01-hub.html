@@ -1,34 +1,332 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>โหลดเทส takra-hub</title><style>
-:root{--bg:#f7f8fa;--fg:#1c2230;--mut:#5b6475;--card:#fff;--bd:#dfe3ea;--ac:#2563eb;--warn:#b45309;--warnbg:#fef3c7;--hd:#eef2fb}
-@media (prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e6e9f0;--mut:#9aa3b5;--card:#1b1f29;--bd:#2c3240;--ac:#6ea0ff;--warn:#fbbf24;--warnbg:#3a2f0f;--hd:#232a3b}}
+:root{--bg:#f7f8fa;--fg:#1c2230;--mut:#5b6475;--card:#fff;--bd:#dfe3ea;--ac:#2563eb;--warn:#b45309;--warnbg:#fef3c7;--hd:#eef2fb;--ok:#15803d;--okbg:#dcfce7;--as:#7c3aed;--asbg:#ede9fe;--wt:#b45309;--wtbg:#fef3c7;--no:#b91c1c;--nobg:#fee2e2}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e6e9f0;--mut:#9aa3b5;--card:#1b1f29;--bd:#2c3240;--ac:#6ea0ff;--warn:#fbbf24;--warnbg:#3a2f0f;--hd:#232a3b;--ok:#4ade80;--okbg:#12301f;--as:#c4b5fd;--asbg:#2a2245;--wt:#fbbf24;--wtbg:#3a2f0f;--no:#f87171;--nobg:#3b1515}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"Sukhumvit Set","Noto Sans Thai",sans-serif}
 main{max-width:1180px;margin:0 auto;padding:20px 16px 80px}
 h1{font-size:1.6rem;margin:.2em 0}
-h2{font-size:1.25rem;margin:2.2em 0 .3em;padding:.35em .7em;background:var(--hd);border-left:5px solid var(--ac);border-radius:4px}
+h2{font-size:1.25rem;margin:2.2em 0 .3em;padding:.35em .7em;background:var(--hd);border-left:5px solid var(--ac);border-radius:4px;scroll-margin-top:calc(var(--menuh,0px) + 12px)}
+h2 .n{color:var(--ac);margin-right:.4em}
 h3{font-size:1rem;margin:1.2em 0 .3em;color:var(--ac)}
 .sub,.mut{color:var(--mut);margin:.2em 0}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;margin:10px 0}
 .warn{background:var(--warnbg);border-color:var(--warn)}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:820px;font-size:.9rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem;background:var(--card)}
 th,td{border:1px solid var(--bd);padding:6px 9px;text-align:left;vertical-align:top}
 th{background:var(--hd);white-space:nowrap}
 td.c{text-align:center;white-space:nowrap}
 code{background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:0 4px;font-size:.86em}
-nav{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 16px;margin:14px 0;position:sticky;top:0;z-index:2}
-nav a{color:var(--ac);margin-right:12px;white-space:nowrap;text-decoration:none}
 ul{margin:.2em 0;padding-left:1.3em}
-input[type=checkbox]{width:18px;height:18px}
-tr.done td{opacity:.5;text-decoration:line-through}
+td ul{margin:0;padding-left:1.2em}td ul li{margin:.15em 0}
 .b{font-weight:600}
-td ul{margin:0;padding-left:1.2em}td ul li{margin:.15em 0}.menu{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.menu{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .menu .mr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .menu .mh{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--mut);padding:0 8px 0 4px;border-right:2px solid var(--bd);margin-right:4px;min-width:84px}
 .menu a{margin:0;padding:5px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);text-decoration:none;font-size:.88rem;white-space:nowrap}
 .menu a:hover{border-color:var(--ac);color:var(--ac)}
 .menu a.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
-.bar{top:calc(var(--menuh,0px) + 8px)!important}
-</style></head><body><main><nav class="menu" aria-label="เมนูเอกสาร"><div class="mr"><span class="mh">เมนู</span><a href="index.html">หน้ารวม</a><a href="timeline.html">ไทม์ไลน์</a><a href="survey-rerun-clip.html">ผลสำรวจ route Rerun/Clip</a><a href="plan-overview.html">แผนภาพรวม</a><a href="matrix.html">ตารางโปรเจกต์ × กลุ่มที่ต้องยิง</a><a href="checklist.html">เช็คลิสต์โหลดเทส</a><a href="desktop-perf-checklist.html">เช็คลิสต์ประสิทธิภาพบนเครื่อง</a></div><div class="mr"><span class="mh">รายโปรเจกต์</span><a href="00-prep.html">เตรียมร่วม</a><a class="on" href="01-hub.html">Hub</a><a href="02-radar.html">Radar</a><a href="03-rerun.html">Rerun</a><a href="04-ai.html">AI</a><a href="05-insight.html">Insight</a><a href="06-clip.html">Clip</a><a href="07-cross.html">ข้ามระบบ</a></div></nav><h1>1. takra-hub</h1><p class="sub">Jira TKH · ประมาณ 3–4 วัน · ล็อกอินกลาง (Zitadel) ทุกโปรเจกต์พึ่ง ถ้าล่มกระทบทั้งหมด</p><div class="card warn"><b>กฎเหล็ก:</b> ยิงเฉพาะ UAT หรือ stack ในเครื่อง ห้าม prod · ห้ามเปิดไลฟ์จริง/ยิงห้อง TikTok/RTMP จริง · ห้ามยิงช่อง/UAT เดียวกันซ้อนกัน 2 รอบ · พอร์ตและโปรไฟล์แยกจาก dev · ห้ามแก้โค้ด dev · ข้าม/mock ทุกอย่างที่เสียเงินหรือส่งถึงคนจริง · เคสลงเคสกลางก่อนสคริปต์ · ชื่อไฟล์ตามฟีเจอร์ ไม่ใส่ชื่อตั๋ว/qa-/ชื่อ worker · แยกชนิดรันด้วยแท็ก <code>@load</code> <code>@smoke</code> <code>@manual</code> · ไฟล์ผลรันชั่วคราว <code>jira-&lt;key&gt;-&lt;ticket&gt;-*</code> ไม่ push · Jira ในนาม Wanlee T เท่านั้น</div><div class="card"><div><b>Backend:</b> NestJS/Fastify · 29 controller · Zitadel</div><div><b>ข้อควรรู้เฉพาะโปรเจกต์:</b> repo local develop ตามหลัง origin มาก ให้อ่านจาก origin/develop ผ่าน worktree หรือ <code>git show</code> เอกสารอยู่ที่ <code>docs/</code> · ถ้าสร้าง worktree ให้ลบทิ้งหลัง PR merge</div></div><div class="card"><b>ฐานจาก GitOps loadtest:</b> scenario <code>hub-capacity-nlb.js</code> + <code>mint-hub-token.sh</code> · token ได้จาก PKCE login จริงของ บัญชีทดสอบ (aud = hub-web client id, 12 ชม.) เพราะหลัง นโยบายตรวจ aud ใหม่ของ hub token ของ machine user 401 ทุก route ที่ strict · route สาธารณะ: <code>/api/v1/products</code>, <code>/api/v1/packages</code> · เลี่ยง <code>/me/entitlements</code>, <code>/downloads</code>, <code>/admin/dashboard</code> (scan หนัก) · ตัว ingress ส่งเฉพาะ <code>/api</code> เข้า hub-api (<code>/health</code> ของ host hub ของ UAT ไปถึง hub-web) · อย่าลืมจด CPU limit ก่อน/หลัง การปรับ CPU limit(ดู G.8) · ผลเก่า: <code>results/2026-07-31-*.md</code></div><div class="tw"><table><tr><th>✓</th><th>#</th><th>งาน</th><th>รายละเอียดที่ต้องทำ</th><th>ผลที่ได้</th><th>ผู้เกี่ยวข้อง</th><th>เวลา</th></tr><tr data-id="hub.1"><td class="c"><input type="checkbox"></td><td class="c">hub.1</td><td class="b">สำรวจ</td><td><ul><li>อ่าน PRD, epics และเอกสารสเปกของโปรเจกต์ เพื่อหา SLA หรือตัวเลขผู้ใช้ที่ระบุไว้</li><li>อ่านโค้ด backend รายชื่อ controller/route แล้วจัดกลุ่มเป็นโฟลว์ผู้ใช้</li><li>เลือก endpoint ที่ถูกเรียกบ่อยหรือหนักที่สุด</li><li>กำหนดสัดส่วน traffic ต่อ scenario (เช่น อ่าน 80% เขียน 20%)</li><li>หาตัวเลขโหลดปกติจากสถิติจริง ถ้าไม่มีใช้ จำนวนลูกค้า × 3</li><li>ทำรายการ endpoint ที่ห้ามยิง (เสียเงิน/ส่งถึงคนจริง/ไลฟ์จริง)</li></ul></td><td>รายการ scenario + ตัวเลขเป้าหมาย</td><td>QA</td><td class="c">—</td></tr><tr data-id="hub.2"><td class="c"><input type="checkbox"></td><td class="c">hub.2</td><td class="b">เขียนเคสโหลดลงเคสกลาง</td><td><ul><li>เปิดเคสกลางของโปรเจกต์ แล้วดูรูปแบบ id, Level, Priority, Run field ที่ใช้อยู่</li><li>เพิ่มกลุ่มเคสโหลดต่อ scenario ใส่แท็ก <code>@load</code> (P0 ใส่ <code>@smoke</code>, ต้องมีคนเฝ้าใส่ <code>@manual</code>)</li><li>ใส่เกณฑ์ผ่าน/ไม่ผ่านที่ต้องเขียนในเคส อ้างจากตาราง threshold กลาง ไม่เขียนซ้ำ</li><li>ให้ผู้ใช้ตรวจเคสก่อนเริ่มเขียนสคริปต์</li></ul></td><td>เคสในเคสกลาง</td><td>QA → ผู้ใช้</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.3"><td class="c"><input type="checkbox"></td><td class="c">hub.3</td><td class="b">แยกชั้น Zitadel กับ API ของ hub</td><td><ul><li>ตัดสินใจว่าจะวัดล็อกอิน (Zitadel) แยกจาก API ของ hub</li><li>ถ้า Zitadel เป็นของผู้ให้บริการหรือใช้ร่วม ให้ยืนยันกับเจ้าของก่อนยิงโหลด</li><li>วัดสองชั้นแยกกัน เพื่อรู้ว่าคอขวดอยู่ชั้นไหน</li></ul></td><td>แผนวัดสองชั้น</td><td>QA / DEV</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.4"><td class="c"><input type="checkbox"></td><td class="c">hub.4</td><td class="b">Scenario H1 ล็อกอินและต่ออายุโทเคน</td><td><ul><li>โฟลว์: ล็อกอินผ่าน Zitadel แล้วเรียก <code>me</code>, <code>me-workspaces-cross-product</code>, <code>verify</code></li><li>โหลดตั้งต้น 50 → 300 ล็อกอินต่อนาที</li><li>บันทึก latency และ error ของล็อกอินและของต่ออายุโทเคน</li></ul></td><td>ผล latency/error ของล็อกอิน</td><td>QA</td><td class="c">1 วัน</td></tr><tr data-id="hub.5"><td class="c"><input type="checkbox"></td><td class="c">hub.5</td><td class="b">Scenario H2 ตรวจสิทธิ์ข้ามโปรเจกต์</td><td><ul><li>เรียก <code>internal-caps</code>, <code>members-cross-product</code>, <code>authz-log</code> ซึ่งโปรเจกต์อื่นเรียกบ่อยที่สุด</li><li>ใช้อัตราคำขอสูงสุดของ scenario ทั้งหมด</li><li>ตรวจว่ามี cache ของการตรวจสิทธิ์ไหม และผลเมื่อ cache หมดอายุ</li></ul></td><td>เพดาน req/s ของเส้นตรวจสิทธิ์</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.6"><td class="c"><input type="checkbox"></td><td class="c">hub.6</td><td class="b">Scenario H3 แคตตาล็อก/แพ็กเกจ/โปรโมชัน</td><td><ul><li>อ่าน <code>catalog</code>, <code>promotion</code>, <code>affiliate</code>, <code>affiliate-member</code></li><li>เป็นงานอ่านหนัก ใช้สัดส่วนอ่านสูง</li><li>บันทึก p95 ต่อ endpoint</li></ul></td><td>ผลอ่านหนัก</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.7"><td class="c"><input type="checkbox"></td><td class="c">hub.7</td><td class="b">Scenario H4 llm-gateway</td><td><ul><li>ใช้ mock หรือจำกัดจำนวนคำขอเข้มงวด (ถ้าเรียก LLM จริงเสียเงิน)</li><li>วัดเฉพาะชั้น gateway ไม่วัดตัว LLM</li><li>ตรวจพฤติกรรมเมื่อ LLM ช้าหรือ error (timeout, retry)</li></ul></td><td>ผลชั้น gateway</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.8"><td class="c"><input type="checkbox"></td><td class="c">hub.8</td><td class="b">ข้ามและ stub</td><td><ul><li>ไม่ยิง <code>email-campaign-admin</code>, <code>email-public</code>, <code>email-suppression-admin</code> (ส่งอีเมลจริง)</li><li>ตรวจ <code>support</code>, <code>contact</code>, <code>slip-bundle</code> ว่าส่งข้อความจริงไหม ถ้าส่งให้ข้าม</li><li>บันทึกเป็นรายการ endpoint ที่ห้ามยิงไว้ในเคส</li></ul></td><td>รายการ endpoint ที่ห้ามยิง</td><td>QA</td><td class="c">รวมในขั้นสำรวจ</td></tr><tr data-id="hub.9"><td class="c"><input type="checkbox"></td><td class="c">hub.9</td><td class="b">ตรวจ rate limit (3 จุดในโค้ด)</td><td><ul><li>ระบุ 3 จุดที่จำกัดและค่าที่ตั้ง</li><li>ยืนยันกับ DEV ว่าบน UAT ต้องปรับไหม</li><li>ถ้าไม่ปรับ ให้คาดว่าผลจะมี 429 และแยกจาก error จริง</li></ul></td><td>รายการ limit</td><td>QA / DEV</td><td class="c">0.25 วัน</td></tr><tr data-id="hub.10"><td class="c"><input type="checkbox"></td><td class="c">hub.10</td><td class="b">สร้างบัญชี/ข้อมูลเริ่มต้น</td><td><ul><li>สร้างหรือขอ DEV seed บัญชีทดสอบจำนวนพอกับ VU สูงสุด (ห้ามบัญชีจริงของลูกค้าและบัญชีต้องห้ามของโปรเจกต์)</li><li>ตรวจปริมาณข้อมูลใน UAT ให้ใกล้ของจริง ถ้าไม่พอขอ seed เพิ่ม</li><li>ตั้ง prefix ในชื่อข้อมูลที่โหลดสร้าง เพื่อลบทีหลังได้</li><li>เก็บ credential ในไฟล์/env ที่ git-ignore ห้ามพิมพ์ลงรายงานหรือ Jira</li></ul></td><td>ชุดบัญชี + ข้อมูลพร้อมใช้</td><td>QA / DEV</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.11"><td class="c"><input type="checkbox"></td><td class="c">hub.11</td><td class="b">เปิดการเฝ้าเมตริกฝั่งเซิร์ฟเวอร์</td><td><ul><li>กำหนดเมตริกที่ต้องดู: CPU, RAM, disk I/O, network, connection DB, slow query, ความลึกคิว</li><li>ขอสิทธิ์ดู dashboard/log บน UAT จาก DEV หรือเตรียมคำสั่งเก็บเอง (<code>docker stats</code>, <code>top</code>)</li><li>ตั้งวิธีจับคู่เวลาเริ่ม-จบของแต่ละรอบ กับ log ฝั่งเซิร์ฟเวอร์</li><li>ตรวจว่าเครื่องยิงเองไม่เกิน 70% CPU</li></ul></td><td>แผงเมตริกหรือคำสั่งเก็บเมตริก</td><td>DEV / QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.12"><td class="c"><input type="checkbox"></td><td class="c">hub.12</td><td class="b">Smoke</td><td><ul><li>รันบน local ก่อน (1–3 VU, 1–2 นาที)</li><li>ตรวจว่าทุก scenario ได้ 2xx, บัญชีล็อกอินได้, helper กันยิง prod/ไลฟ์จริงทำงาน (ลองใส่ URL ผิดให้ปฏิเสธ)</li><li>แก้สคริปต์จนผ่าน แล้วจึงรันซ้ำบน UAT</li><li>ถ้า smoke ไม่ผ่านห้ามรันขั้นถัดไป</li></ul></td><td>smoke ผ่านทุก scenario</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.13"><td class="c"><input type="checkbox"></td><td class="c">hub.13</td><td class="b">Baseline</td><td><ul><li>รัน 5–10 VU นาน 5 นาที ตอนไม่มีโหลดอื่น</li><li>บันทึก p50/p95/p99 และ error ต่อ endpoint เป็นเส้นฐาน</li><li>เก็บ build/commit และขนาดข้อมูลที่ทดสอบ ไว้เทียบตอนทดสอบซ้ำ</li><li>ถ้าต้องการเพดานต่อ pod ให้วัดแบบ NLB-direct (ข้าม Cloudflare) และจดว่าวัดทางไหน · print <code>%{http_code}</code> เสมอ · แยกผล warm/cold</li></ul></td><td>ตารางเส้นฐานต่อ endpoint</td><td>QA</td><td class="c">0.25 วัน</td></tr><tr data-id="hub.14"><td class="c"><input type="checkbox"></td><td class="c">hub.14</td><td class="b">Load</td><td><ul><li>แจ้งทีมและเช็คว่าไม่มีรอบอื่นใช้ UAT เดียวกัน</li><li>ไล่โหลดขึ้นเป็นโหลดปกติ คงที่ 10–15 นาที แล้วไล่ลง</li><li>เทียบ p95/p99/error กับตารางเกณฑ์</li><li>บันทึกเมตริกฝั่งเซิร์ฟเวอร์พร้อมกัน</li><li>จดผลที่เกิน 80% ของเกณฑ์เป็น 'ผ่านแบบมีความเสี่ยง'</li><li><b>ไม่ยุ่งกับ prod เลย</b> ไม่ยิงแม้แต่ baseline แบบอ่านอย่างเดียว · รอบโหลดบน uat ให้จองช่วงเวลาใน G.7</li><li>เช็ก CPU limit และ throttled periods ของ pod เป้าหมายก่อนเชื่อ latency (limit ที่ต่ำ เช่น 200m = โควตา 20 ms ต่อ 100 ms ทำให้ p90/p99 สูงทั้งที่ไม่มี error และ CPU ไม่เต็ม)</li></ul></td><td>ผลเทียบเกณฑ์ + กราฟ</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.15"><td class="c"><input type="checkbox"></td><td class="c">hub.15</td><td class="b">Stress + Spike</td><td><ul><li>ตั้ง abort threshold ในสคริปต์ (เช่น error เกิน 20%) ให้หยุดเองก่อนระบบล่มจริง</li><li>ไล่เพิ่มโหลดทีละ 25% จนเกิน 3–5 เท่าของปกติ หรือจนเกณฑ์ไม่ผ่าน</li><li>จดจุดที่ latency/error เริ่มพุ่ง = เพดานระบบ</li><li>Spike: กระโดดเป็น 5 เท่าทันที 2 นาที แล้วลดกลับ</li><li>ดูว่าระบบกลับมาปกติเองโดยไม่ต้อง restart ไหม</li><li>ให้ DEV เฝ้าฝั่งเซิร์ฟเวอร์ระหว่างรัน</li><li><b>รันนอกเวลางานที่จองไว้ (G.7)</b> เพราะ uat กับ prod ใช้ node ร่วมกัน stress บน uat อาจกระทบ prod</li><li>uat เป็น single-replica จึงได้เพดานต่อ pod ส่วน prod มี HPA ต้องประมาณจำนวน replica เอง ไม่เทียบตรงๆ</li><li>จด build/commit และ CPU limit ของรอบนั้น (เช่น hub ก่อน/หลัง การปรับ CPU limitเป็นคนละเครื่อง)</li></ul></td><td>เพดานระบบ + พฤติกรรมตอนพัง/ฟื้น</td><td>QA (+ DEV เฝ้า)</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.16"><td class="c"><input type="checkbox"></td><td class="c">hub.16</td><td class="b">Soak</td><td><ul><li>ตั้งโหลด 50–70% ของเพดานที่ได้จาก stress คงไว้ 1–2 ชั่วโมง</li><li>เก็บแนวโน้ม RAM, connection DB, disk, ความลึกคิว ทุก 1–5 นาที</li><li>เทียบต้นกับท้ายชั่วโมง: RAM โตเกิน 10% ถือว่าสงสัย memory leak</li><li>หลังหยุดโหลด ตรวจว่าคิวกลับเป็น 0 และ connection ถูกคืน</li></ul></td><td>กราฟแนวโน้ม + ข้อสรุป</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.17"><td class="c"><input type="checkbox"></td><td class="c">hub.17</td><td class="b">สรุปรายงาน</td><td><ul><li>เทียบผลทุก scenario กับเกณฑ์ ใส่ผ่าน/ไม่ผ่าน/ผ่านแบบมีความเสี่ยง</li><li>บันทึกเงื่อนไขการรัน: build/commit, สภาพแวดล้อม, ขนาดข้อมูล, config โหลด, เวลา</li><li>สร้างชีตรายงานใน hub (store แยกตามธรรมเนียม)</li><li>สรุปใน Jira comment ในนาม Wanlee T ด้วยภาษา 'QA ทดสอบแล้ว…'</li></ul></td><td>ชีตรายงาน + Jira comment (Wanlee T)</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.18"><td class="c"><input type="checkbox"></td><td class="c">hub.18</td><td class="b">เปิดบั๊กสิ่งที่ไม่ผ่าน</td><td><ul><li>ค้น Jira ก่อนสร้างเสมอ: ตั๋วเปิดและปิด ใช้คำไทยและอังกฤษหลายคำ แล้วอ่านผลใกล้เคียงเอง</li><li>ซ้ำทั้งหน้า/ขั้น/อาการ → ไม่สร้าง ให้คอมเมนต์หลักฐานใหม่ในตั๋วเดิม</li><li>รากเดียวกันแต่อาการต่าง → สร้างแล้ว relate และบอกว่าอาจแก้พร้อมกันได้</li><li>หนึ่งปัญหาหนึ่งตั๋ว แนบ scenario, เวลา, กราฟ latency, error ตัวอย่าง, เมตริกเซิร์ฟเวอร์</li><li>หลังเสร็จชุด ตรวจตั๋วในชุดเดียวกันว่าไม่ซ้ำกัน</li></ul></td><td>ตั๋วบั๊ก</td><td>QA</td><td class="c">0.5 วัน</td></tr><tr data-id="hub.19"><td class="c"><input type="checkbox"></td><td class="c">hub.19</td><td class="b">ล้างข้อมูลและปิดรอบ</td><td><ul><li>ลบข้อมูล/บัญชีที่โหลดสร้าง (ตาม prefix) และตรวจว่าไม่ปนของคนอื่น</li><li>คืนค่า rate limit หรือ config ที่ขอ DEV ปรับ</li><li>แจ้งทีมว่า UAT กลับมาใช้ได้ พร้อมเวลาจบรอบ</li></ul></td><td>UAT สะอาด + แจ้งปิดรอบ</td><td>QA / DEV</td><td class="c">0.25 วัน</td></tr><tr data-id="hub.20"><td class="c"><input type="checkbox"></td><td class="c">hub.20</td><td class="b">ทดสอบซ้ำหลัง DEV แก้</td><td><ul><li>รันชุดเดิมด้วย config เดิมทุกอย่าง</li><li>เทียบกับเส้นฐานและผลรอบก่อน</li><li>อัปเดตตั๋วและรายงานด้วยผลก่อน/หลัง</li></ul></td><td>ผลก่อน/หลัง</td><td>QA</td><td class="c">ตามรอบแก้</td></tr></table></div></main><script>const LS='loadplan.hub.v1';let d={};try{d=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
-document.querySelectorAll('tr[data-id]').forEach(tr=>{if(d[tr.dataset.id]){tr.classList.add('done');tr.querySelector('input').checked=true}});
-document.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const tr=e.target.closest('tr');if(e.target.checked){d[tr.dataset.id]=1;tr.classList.add('done')}else{delete d[tr.dataset.id];tr.classList.remove('done')}try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}});</script><script>(function(){var n=document.querySelector(".menu");if(!n)return;function f(){document.documentElement.style.setProperty("--menuh",n.offsetHeight+"px")}f();addEventListener("resize",f)})();</script></body></html>
+.menu .toc a{padding:3px 9px;font-size:.82rem}
+.p{display:inline-block;padding:0 7px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap;border:1px solid transparent;margin-left:2px}
+.ok{background:var(--okbg);color:var(--ok)}.as{background:var(--asbg);color:var(--as)}.wt{background:var(--wtbg);color:var(--wt)}.no{background:var(--nobg);color:var(--no)}
+.legend .p{margin:0 6px 0 0}
+.formula{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border:1px dashed var(--bd);border-radius:8px;padding:8px 12px;margin:8px 0}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+/* ตารางผลการรัน */
+table.res td{vertical-align:top}
+table.res select,table.res input{width:100%;font:inherit;font-size:.86rem;padding:3px 5px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+table.res td:nth-child(4){min-width:130px}table.res td:nth-child(5){min-width:150px}table.res td:nth-child(6){min-width:130px}table.res td:nth-child(7){min-width:110px}table.res td:nth-child(8){min-width:170px}
+table.res tr.grp td{background:var(--hd);font-weight:600}
+table.res tr.s-pass td:first-child{box-shadow:inset 4px 0 var(--ok)}table.res tr.s-fail td:first-child{box-shadow:inset 4px 0 var(--no)}
+table.res tr.s-est td:first-child{box-shadow:inset 4px 0 var(--as)}table.res tr.s-blk td:first-child{box-shadow:inset 4px 0 var(--wt)}
+ul.cr{margin:0;padding-left:1.1em}ul.cr li{margin:0 0 3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.bar button{font:inherit;font-size:.86rem;padding:5px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.bar button:hover{border-color:var(--ac);color:var(--ac)}
+#tot{font-weight:600}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.82rem;line-height:1.45}
+</style></head><body><main>
+<nav class="menu" aria-label="เมนูเอกสาร"><div class="mr"><span class="mh">เมนู</span><a href="index.html">หน้ารวม</a><a href="timeline.html">ไทม์ไลน์</a><a href="survey-rerun-clip.html">ผลสำรวจ route Rerun/Clip</a><a href="plan-overview.html">แผนภาพรวม</a><a href="matrix.html">ตารางโปรเจกต์ × กลุ่มที่ต้องยิง</a><a href="checklist.html">เช็คลิสต์โหลดเทส</a><a href="desktop-perf-checklist.html">เช็คลิสต์ประสิทธิภาพบนเครื่อง</a></div><div class="mr"><span class="mh">รายโปรเจกต์</span><a href="00-prep.html">เตรียมร่วม</a><a class="on" href="01-hub.html">Hub</a><a href="02-radar.html">Radar</a><a href="03-rerun.html">Rerun</a><a href="04-ai.html">AI</a><a href="05-insight.html">Insight</a><a href="06-clip.html">Clip</a><a href="07-cross.html">ข้ามระบบ</a></div><div class="mr toc"><span class="mh">หน้านี้</span><a href="#why">1 คำถามธุรกิจ</a><a href="#system">2 โหลดเกิดที่ไหน</a><a href="#status">3 สถานะ</a><a href="#targets">4 เกณฑ์ผ่าน</a><a href="#tests">5 ชุดทดสอบ</a><a href="#env">6 สภาพแวดล้อม</a><a href="#decisions">7 ต้องตัดสิน</a><a href="#plan">8 แผนงาน</a><a href="#results">9 ตารางผลการรัน</a><a href="#risks">10 ความเสี่ยง</a><a href="#glossary">คำศัพท์</a></div></nav>
+
+<p class="mut">Performance &amp; Load Test · ฉบับ BA</p>
+<h1>แผนทดสอบประสิทธิภาพและโหลด takra-hub</h1>
+<p>Hub คือที่ลูกค้าสมัคร ล็อกอิน ซื้อแพ็กเกจ และจัดการทีม และเป็นที่ที่ทุกระบบ (Takra Live · Rerun · Insight · Post) มาถามว่าลูกค้าคนนี้มีสิทธิ์อะไร ถ้า Hub ช้าหรือล่ม ลูกค้าทุกระบบได้รับผลพร้อมกัน แผนนี้ตั้งต้นจากคำถามที่ฝ่ายธุรกิจต้องตอบ แล้วโยงไปยังชุดทดสอบที่ให้คำตอบ ตัวเลขเกณฑ์ส่วนใหญ่ยังเป็นร่าง ต้องให้ BA เจ้าของ และ TL ยืนยันก่อนเริ่ม</p>
+<p class="sub">ฉบับใหม่ 30 พ.ย. 2026 (แทนเช็คลิสต์ hub.1–hub.20 ฉบับ 23 พ.ย.) · โครงตามแผนฉบับ BA ของ Rerun · Insight · AI Live · Radar · Post · อ้างอิง: <code>docs/prd.md</code> (ข้อ Performance · Availability · Concurrency) · <code>docs/epics.md</code> NFR2 · <code>docs/epics-mvp2.md</code> NFR1 · NFR-NEW1–6 · Story 5.2 · <code>docs/architecture.md</code> · โค้ด origin/develop 04a6ef3b (= uat 684f2a0a) · TAKRA-583 · TKH-83 · TKH-308 · TKH-335</p>
+<div class="card legend"><span class="p ok">ตกลงแล้ว / มีในเอกสาร</span> ยืนยันแล้วหรือมีใน PRD · <span class="p as">ร่าง / สมมติฐาน</span> ยังไม่ยืนยัน ระบุที่มา · <span class="p wt">รอข้อมูล / รอเคาะ</span> ต้องมีคนตอบก่อน · <span class="p no">ยังไม่มี / ยังไม่ผ่าน</span> ยังไม่มีตัวเลขหรือผล</div>
+<div class="card warn"><b>ตกลงแล้ว:</b> รันบน <b>UAT เท่านั้น</b> ห้าม production (ผู้ใช้ยืนยัน 24 พ.ย.) · <b>Dev เขียนสคริปต์ k6 · QA รันและยืนยันผล</b> · ห้ามส่งอีเมล/ข้อความ/ค่าคอมถึงคนจริง (ข้อ 6) · ข้อมูลภายในของ DevOps (host · ขนาดเครื่อง · ค่าเพดานที่วัดได้ · ค่า rate limit · ชื่อ header) ไม่ใส่ในหน้านี้ ดูในรายงานของ DevOps</div>
+
+<h2 id="why"><span class="n">01</span>คำถามธุรกิจที่แผนนี้ต้องตอบ</h2>
+<p>การทดสอบนี้ไม่ได้ถามว่า server เร็วไหม แต่ต้องตอบคำถามที่ธุรกิจใช้ตัดสินใจได้ ชุดทดสอบที่ไม่ตอบคำถามข้อใดเลยจะไม่รัน</p>
+<div class="tw"><table><tr><th>#</th><th>คำถามธุรกิจ</th><th>ใครใช้คำตอบ</th><th>ตอบด้วย</th></tr>
+<tr><td class="c b">Q1</td><td>ช่วงที่ลูกค้าใช้งานพร้อมกันตามปกติ ทุกระบบที่ถามสิทธิ์จาก Hub ยังได้คำตอบเร็วพอไหม (หน้าไม่ค้าง ไลฟ์เริ่มได้)</td><td>เจ้าของ · CS · ทีม product ทุกตัว</td><td>5A Load</td></tr>
+<tr><td class="c b">Q2</td><td>Hub รับลูกค้ารวมทุก product ได้กี่รายก่อนต้องเพิ่มเครื่อง ใช้ตั้งเป้าการตลาดและงบ infra</td><td>เจ้าของ · การตลาด · DevOps</td><td>5B Stress</td></tr>
+<tr><td class="c b">Q3</td><td>เช้าที่ลูกค้าเปิดแอปพร้อมกัน หรือหลังประกาศแคมเปญ คนแห่มาล็อกอิน (ล็อกอินกลางที่ใช้ร่วมทุก product) ล็อกอินได้ไหม และเห็นข้อความถูกไหม</td><td>CS · การตลาด</td><td>5C Spike S1</td></tr>
+<tr><td class="c b">Q4</td><td>แคมเปญโค้ดส่วนลดที่มีโควตา คนกดซื้อพร้อมกันหลายร้อยคน ระบบไม่ล่ม และไม่แจกเกินโควตา/งบ</td><td>การตลาด · บัญชี · เจ้าของ</td><td>5C Spike S2 · 5E</td></tr>
+<tr><td class="c b">Q5</td><td>เปิดทิ้งไว้ทั้งวันพร้อมงานเบื้องหลัง (สรุปโปรโมชัน · ส่ง CRM · อีเมล) ระบบช้าลงเรื่อย ๆ ไหม</td><td>DevOps</td><td>5D Soak</td></tr>
+<tr><td class="c b">Q6</td><td>ทางเงินและสิทธิ์ยังถูกต้องตอนโหลดหนัก: ไม่มีสลิปหาย ไม่เปิดสิทธิ์ซ้ำ ไม่จ่ายค่าคอมสองรอบ เลขใบเสร็จไม่ซ้ำ สิทธิ์ถูกตัดทันทีเมื่อหมดอายุ</td><td>บัญชี · CS · เจ้าของ</td><td>5E ทางเงิน</td></tr>
+<tr><td class="c b">Q7</td><td>ถ้า Hub ช้าหรือล่ม ระบบอื่นยังให้ลูกค้าใช้งานต่อได้นานแค่ไหน และลูกค้าเห็นอะไร</td><td>เจ้าของ · ทีม product · DevOps</td><td>5F ระบบล่ม</td></tr>
+</table></div>
+<p class="mut">ผลที่ BA จะได้: (1) ตารางผลการรันข้อ 9 ที่ตอบ Q1–Q7 เป็นภาษาธุรกิจ (2) จำนวนลูกค้าที่ Hub รับได้ก่อนต้องเพิ่มเครื่อง (3) รายการความเสี่ยงเรียงตามผลต่อลูกค้าทุก product</p>
+
+<h2 id="system"><span class="n">02</span>ระบบในมุมธุรกิจ: โหลดเกิดที่ไหน</h2>
+<p>คำขอเข้า Hub มาจากสองทาง คือคนที่เปิดหน้าเว็บ Hub และ <b>ระบบอื่นที่ถามสิทธิ์แทนลูกค้า</b> ทางที่สองน่าจะเป็นโหลดส่วนใหญ่ เพราะบางระบบถามทุกคำขอ (มีที่จำคำตอบไว้ราว 1 นาที) จึงต้องวัดแยกว่าส่วนไหนตันก่อน</p>
+<div class="tw"><table><tr><th>ชั้น</th><th>ทำอะไร</th><th>ของใคร / ขยายได้ไหม</th><th>ถ้ายิงหนัก</th></tr>
+<tr><td class="b">หน้าเว็บ Hub</td><td>landing · ราคา · สมัคร/ล็อกอิน · แดชบอร์ด · ชำระเงิน/แนบสลิป · ทีมและสมาชิก · affiliate · หน้าแอดมิน/CS · ทุกหน้าในโซนล็อกอินถามข้อมูลผู้ใช้จาก API ทุกครั้งที่โหลดหน้า</td><td>ของ Hub · ขยายได้ มีค่าเครื่อง</td><td>หน้าโหลดช้า</td></tr>
+<tr><td class="b">API Hub</td><td>สิทธิ์ · ทีม · แพ็กเกจ · โปรโมชัน · ชำระเงิน · ตรวจสิทธิ์ให้ระบบอื่น · ตรวจ token เอง (ไม่ต้องถามล็อกอินกลางทุกครั้ง)</td><td>ของ Hub · ขยายได้ แต่ตัวกันเดาโค้ดส่วนลดและตัวจำกัดฟอร์มนับแยกต่อเครื่อง ขยายแล้วเพดานจริงเปลี่ยน</td><td>ทุก product ตรวจสิทธิ์ช้า</td></tr>
+<tr><td class="b">ฐานข้อมูล</td><td>Postgres ผ่านตัวรวม connection · <b>ใช้ร่วมกับ product อื่น</b> · ตรวจสิทธิ์ให้ระบบอื่นหนึ่งครั้ง = เขียนบันทึกหนึ่งแถว</td><td>ใช้ร่วม · ยิงหนักกระทบระบบอื่น</td><td>ช้าได้ แต่ห้ามผิด</td></tr>
+<tr><td class="b">ล็อกอินกลาง (Zitadel)</td><td>ทุกแอปล็อกอินผ่านที่นี่ · ทีมรันเองบน UAT/prod · <b>ใช้ร่วมทุก product</b></td><td>ใช้ร่วม · ต้องได้รับอนุญาตก่อนยิง (D-4)</td><td>ลูกค้าทุก product ล็อกอินไม่ได้</td></tr>
+<tr><td class="b">งานเบื้องหลัง</td><td>เคลียร์โปรโมชันหมดอายุและกระทบยอดทุก 5 นาที · ส่ง CRM · อีเมลแคมเปญ · รวมเล่มสลิป · งานคีย์ AI</td><td>ของ Hub</td><td>ช้าได้ แต่ห้ามผิด โดยเฉพาะยอดโปรโมชัน</td></tr>
+</table></div>
+
+<h3>D1 · ระบบอื่นที่ถามสิทธิ์จาก Hub <span class="p ok">อ่านจากโค้ด</span></h3>
+<div class="tw"><table><tr><th>ระบบ</th><th>ถามอะไร</th><th>บ่อยแค่ไหน</th><th>ถ้า Hub ไม่ตอบ</th></tr>
+<tr><td class="b">Takra Live (API)</td><td>ทีมของผู้ใช้ · สิทธิ์ตามแพ็กเกจ · เพดานโควตา · รายชื่อสมาชิก · ส่งยอดการใช้งาน · แบนเนอร์</td><td>ทีม: ตอนล็อกอินและทุก route ที่ผูกทีม (จำไว้ 1 นาที) · สิทธิ์: ตอนเริ่มของใหม่ · โควตา: ทุกงานที่คิดโควตา (1 นาที) · สมาชิก: ทุกครั้ง ไม่จำ · รอ Hub ไม่เกิน 3 วิ</td><td>สิทธิ์ → ปฏิเสธ · โควตา → ใช้ค่าเก่าได้ 10 นาที แล้วปฏิเสธ · สมาชิก → error</td></tr>
+<tr><td class="b">Rerun (แอปบนเครื่อง)</td><td>สิทธิ์ · ทีม · แบนเนอร์</td><td>จำไว้ 1 นาที · หน้าแอปถามทุก 1 นาทีขณะเปิดอยู่ · แบนเนอร์ทุก 5 นาที</td><td>เน็ตหลุด → ใช้ผลล่าสุดได้ 7 วัน</td></tr>
+<tr><td class="b">Rerun (ระบบกลาง)</td><td>ทีม · เพดาน · คีย์ AI</td><td>ทีม: ทุกคำขอ (จำ 1 นาที) · เพดาน: 10–15 นาที</td><td>ทีม → ปฏิเสธ</td></tr>
+<tr><td class="b">Insight</td><td>ตรวจ token (เส้นเก่า) · ทีม · สิทธิ์ · สมาชิก · แบนเนอร์</td><td>จำ 1 นาที · ข้อมูลในเครื่องใช้ได้ 10 นาที–1 วัน</td><td>ใช้ข้อมูลที่มีในระบบตัวเอง</td></tr>
+<tr><td class="b">Post (ระบบกลาง + แอป)</td><td>ทีม · สิทธิ์ · เพดาน</td><td>ระบบกลาง: ทุกคำขอ (จำ 1 นาที) · แอป: ตอนเปิด/ล็อกอิน และทุก 30 นาที</td><td>ระบบกลาง → ปฏิเสธ</td></tr>
+<tr><td class="b">Radar · Clip · เว็บไซต์</td><td colspan="3">ไม่พบการเรียก Hub ในโค้ด</td></tr>
+</table></div>
+<p class="mut">ช่วงที่ "จำคำตอบ" หมดอายุพร้อมกัน (เช่น ทุกระบบ deploy ใหม่หรือ restart พร้อมกัน) คำขอจะพุ่งเข้า Hub ทีเดียว ชุด 5C S3 จำลองกรณีนี้</p>
+
+<h3>D2 · แปลงจำนวนลูกค้าเป็นโหลด <span class="p wt">รอข้อมูล</span></h3>
+<div class="formula">คำขอจากคน/วิ = A × B × C × E ÷ 3600 &nbsp;·&nbsp; คำขอจากระบบอื่น/วิ = Σ (ลูกค้าที่ใช้ product นั้นอยู่ × คำขอต่อนาทีต่อคนของ product ÷ 60) &nbsp;·&nbsp; รวม = G</div>
+<div class="tw"><table><tr><th>ช่อง</th><th>ความหมาย</th><th>แหล่งข้อมูล</th><th>ปัจจุบัน</th></tr>
+<tr><td class="c b">A</td><td>ลูกค้าที่มีแพ็กเกจ (ไม่นับพนักงาน/บัญชีทดสอบ)</td><td>PRD มีตัวเลข ก.ย. · BA อัปเดต</td><td><span class="p wt">รอ BA</span></td></tr>
+<tr><td class="c b">B</td><td>% ของ A ที่ใช้งานในวันที่คนเยอะที่สุด</td><td>บันทึกการตรวจสิทธิ์ / access log (DevOps)</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">C</td><td>% ของผู้ใช้รายวันที่เข้าในชั่วโมงเร่งด่วน</td><td>เหมือน B</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">E</td><td>คำขอเข้า Hub ต่อคนต่อชั่วโมง แยกคนเปิดเว็บกับระบบอื่น</td><td>access log 14 วัน แยกตามที่มา</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">G</td><td>คำขอต่อวินาทีช่วงพีค</td><td>คำนวณ</td><td><span class="p no">ยังไม่มี</span></td></tr>
+</table></div>
+<p class="mut">แผนยิงโหลดของ DevOps เดือน ก.ค. ตั้งเป้าไว้ 50 คำขอ/วิ (คิดจาก 50–100 คนพร้อมกัน) และเขียนว่าต้องยืนยันกับ PM <span class="p as">ร่าง</span> ใช้เป็นจุดตั้งต้นได้จนกว่าช่อง A–E จะครบ</p>
+
+<h3>D3 · เส้นทางผู้ใช้ที่จำลอง</h3>
+<div class="tw"><table><tr><th>รหัส</th><th>เส้นทาง</th><th>ส่วนที่หนัก</th><th>สัดส่วน</th></tr>
+<tr><td class="c b">J1</td><td>ระบบอื่นถามสิทธิ์แทนลูกค้า: ทีม → สิทธิ์ → เพดาน → สมาชิก → แบนเนอร์ → ส่งยอดใช้งาน ตามความถี่ในตาราง D1</td><td>การดูสิทธิ์รวมทุก product · บันทึกการตรวจ token</td><td><span class="p as">ส่วนใหญ่ · สมมติฐาน</span></td></tr>
+<tr><td class="c b">J2</td><td>ลูกค้าเปิดแดชบอร์ด: ล็อกอิน → แดชบอร์ด → บริการ → ดาวน์โหลด → โปรไฟล์</td><td>หน้าดาวน์โหลด · ข้อมูลผู้ใช้ทุกหน้า</td><td><span class="p as">สมมติฐาน</span></td></tr>
+<tr><td class="c b">J3</td><td>ซื้อแพ็กเกจ: ดูราคา → ใส่โค้ดส่วนลด → สร้างรายการชำระ → แนบสลิป</td><td>ตัดโควตาโค้ด · อัปโหลดสลิป</td><td><span class="p as">สมมติฐาน</span></td></tr>
+<tr><td class="c b">J4</td><td>จัดการทีม: ตั้งค่าทีม → เชิญสมาชิก → ดูรายชื่อ</td><td>รายชื่อสมาชิก</td><td><span class="p as">สมมติฐาน</span></td></tr>
+<tr><td class="c b">J5</td><td>CS ตรวจสลิป: เปิดคิว → ดูสลิป → ยืนยัน → เปิดสิทธิ์ (+ใบเสร็จ ค่าคอม CRM)</td><td>ทางเงิน</td><td><span class="p as">น้อย · สมมติฐาน</span></td></tr>
+<tr><td class="c b">J6</td><td>คนใหม่: หน้าแรก → ราคา → สมัคร/ล็อกอิน</td><td>ล็อกอินกลาง</td><td><span class="p as">สมมติฐาน</span></td></tr>
+</table></div>
+<p class="mut">สัดส่วน J1–J6 ต้องแทนด้วยตัวเลขจาก access log (งาน 0.3) สัดส่วนผิดคือทดสอบผิดเรื่อง · การยิงรอบก่อนใช้แค่หน้าข้อมูลผู้ใช้ ซึ่งสคริปต์เขียนไว้เองว่าเป็น "พื้น ไม่ใช่เพดาน" เส้นที่หนักจริงคือดูสิทธิ์รวมทุก product · ดาวน์โหลด · แดชบอร์ดแอดมิน ยังไม่เคยวัด</p>
+
+<h3>D4 · ระดับโหลด</h3>
+<div class="tw"><table><tr><th>รหัส</th><th>ชื่อ</th><th>นิยาม</th><th>ใช้ใน</th></tr>
+<tr><td class="c b">L1</td><td>ปัจจุบัน</td><td>G จากข้อมูลจริง (ก่อนได้ข้อมูล ใช้ 50 คำขอ/วิ ตามแผน ก.ค.)</td><td>5A · 5D · 5F</td></tr>
+<tr><td class="c b">L2</td><td>เป้าโต</td><td>G ของจำนวนลูกค้าเป้า D-2</td><td>5A รอบสอง · 5E</td></tr>
+<tr><td class="c b">L3</td><td>แคมเปญ</td><td>ซื้อพร้อมกัน 500 รายการ (เป้าใน PRD) บน L2</td><td>5C S2</td></tr>
+<tr><td class="c b">L4</td><td>จุดแตก</td><td>เพิ่มทีละขั้นจนเกณฑ์ข้อ 4 ไม่ผ่าน</td><td>5B</td></tr>
+</table></div>
+
+<h2 id="status"><span class="n">03</span>สถานะปัจจุบัน (30 พ.ย. 2026)</h2>
+<div class="tw"><table><tr><th>เรื่อง</th><th>สถานะ</th></tr>
+<tr><td>การยิงโหลดรอบ ก.ค.–ส.ค. (TAKRA-583)</td><td><span class="p ok">วัดแล้วบางส่วน</span> หาเพดานต่อเครื่องของ API บน UAT ด้วยหน้าข้อมูลผู้ใช้ · ยิงยาว 3 ชม. ไม่มี error ไม่ restart ไม่กินหน่วยความจำเพิ่ม · เจอและแก้ปัญหา CPU ถูกบีบบน prod · ตัวเลขอยู่ในรายงาน DevOps</td></tr>
+<tr><td>เส้นที่หนักจริง (ดูสิทธิ์รวม · ดาวน์โหลด · แดชบอร์ดแอดมิน)</td><td><span class="p no">ยังไม่เคยวัด</span></td></tr>
+<tr><td>ซื้อพร้อมกันกับโควตาโค้ดส่วนลด</td><td><span class="p ok">มีเทสระดับฐานข้อมูล</span> (TKH-83) รันใน CI ด้วยขนาดเล็ก · <span class="p no">ยังไม่เคยวัดผ่านหน้าเว็บ/HTTP ที่ 500 รายการ</span></td></tr>
+<tr><td>ล็อกอินเต็มเส้นทาง · แนบสลิป · CS ยืนยันภายใต้โหลด</td><td><span class="p no">ยังไม่เคยวัด</span></td></tr>
+<tr><td>สคริปต์ k6 ใน repo takra-hub</td><td><span class="p no">ไม่มี</span> สคริปต์รอบก่อนอยู่ใน repo ของ DevOps · ตาม D-5 Dev เป็นคนเขียน</td></tr>
+<tr><td>ตัวเลขการใช้งานจริง (ช่อง A–E)</td><td><span class="p wt">รอ</span> มีแค่จำนวนลูกค้าใน PRD (ก.ย.)</td></tr>
+<tr><td>เกณฑ์ผ่าน</td><td><span class="p as">ร่าง</span> มีใน PRD ข้อเดียวที่เป็นตัวเลข (ตรวจ token p95 &lt;200 ms) ที่เหลือเสนอในข้อ 4</td></tr>
+<tr><td>สภาพแวดล้อม</td><td><span class="p ok">UAT เท่านั้น</span> · <span class="p wt">รอนัดช่วงเวลา</span> UAT อยู่บนเครื่องชุดเดียวกับ production</td></tr>
+<tr><td>ข้อขัดแย้งในเอกสาร</td><td><span class="p wt">รอเคาะ D-7</span> ช่วงผ่อนผันหลังหมดอายุ (epics 7 วัน · PRD และโค้ด 0) · เวลารอล็อกโควตา (เอกสาร 3 วิ · โค้ด 1 วิ)</td></tr>
+</table></div>
+
+<h2 id="targets"><span class="n">04</span>เกณฑ์ผ่าน</h2>
+<p>NFR = มีใน PRD/epics · PT = เป้าเพิ่มเติมที่เสนอ ต้องให้เจ้าของเคาะ (D-3)</p>
+<div class="tw"><table><tr><th>รหัส</th><th>เรื่อง</th><th>เกณฑ์</th><th>ความหมายกับลูกค้า</th></tr>
+<tr><td class="b">NFR-P1</td><td>ระบบอื่นตรวจ token ของลูกค้า</td><td>p95 &lt;200 ms ที่โหลดปกติ <span class="p ok">มีใน PRD</span> (ต้องนิยาม "โหลดปกติ" = L1 · D-3)</td><td>เปิดแอปไหนก็เริ่มใช้งานได้ทันที</td></tr>
+<tr><td class="b">NFR-C1</td><td>ซื้อพร้อมกัน 500 รายการ</td><td>ระบบไม่ล่ม · ล็อกอินและตรวจ token ไม่ช้าลง (ยังผ่าน PT-1, NFR-P1) · deadlock 0 · คนที่พลาดเพราะระบบหนาแน่นเห็นข้อความให้ลองใหม่ <span class="p as">PRD ⏳ รอยืนยัน</span></td><td>วันแคมเปญลูกค้าทุก product ไม่ได้รับผล</td></tr>
+<tr><td class="b">NFR-C2</td><td>โควตาโค้ดส่วนลด</td><td>โควตา 100 + ซื้อพร้อมกัน 150 → สำเร็จ 100 พอดี · แยก "ระบบหนาแน่น" ออกจาก "โควตาหมด" <span class="p ok">Story 5.2</span></td><td>ไม่แจกเกินที่ตั้งไว้ คนที่พลาดรู้ว่าทำไม</td></tr>
+<tr><td class="b">NFR-C3</td><td>งบโปรโมชัน</td><td>งบที่ใช้ = ผลรวมการใช้โค้ดทุกครั้ง หลังจบรอบ <span class="p ok">NFR-NEW6</span></td><td>บัญชีตรงทุกบาท</td></tr>
+<tr><td class="b">PT-1</td><td>ทุกหน้าที่ลูกค้าและระบบอื่นใช้ (อ่าน)</td><td>p95 &lt;500 ms · p99 &lt;1 วิ <span class="p as">ร่าง จากแผน ก.ค.</span></td><td>หน้าไม่ค้าง แอปอื่นไม่รอ Hub</td></tr>
+<tr><td class="b">PT-2</td><td>ล็อกอิน / สมัคร (รวมล็อกอินกลาง)</td><td>p95 ≤3 วิ · ไม่มีข้อความ "อีเมลหรือรหัสผ่านไม่ถูกต้อง" กับบัญชีที่ถูก <span class="p as">ร่าง</span></td><td>คนจากแคมเปญไม่หลุดที่หน้าล็อกอิน</td></tr>
+<tr><td class="b">PT-3</td><td>สร้างรายการชำระ / แนบสลิป (≤5 MB)</td><td>p95 ≤3 วิ / ≤5 วิ <span class="p as">ร่าง</span></td><td>จ่ายแล้วส่งสลิปได้ไม่ติด</td></tr>
+<tr><td class="b">PT-4</td><td>ความผิดพลาด (5xx · timeout)</td><td>&lt;1% ไม่นับ 429 ที่ตั้งใจจำกัด <span class="p as">ร่าง</span></td><td>ลูกค้าไม่เจอหน้า error</td></tr>
+<tr><td class="b">PT-5</td><td>ทางเงินและสิทธิ์</td><td>0 ข้อผิดพลาด ตามรายการใน 5E <span class="p as">ร่าง</span></td><td>เงินที่จ่ายได้สิทธิ์ครบ ไม่มีใครได้ฟรี</td></tr>
+<tr><td class="b">PT-6</td><td>ระบบอื่นเมื่อ Hub ช้า/ล่ม</td><td>ทำตามที่แต่ละระบบออกแบบไว้ในตาราง D1 (ใช้ค่าเก่า/ปฏิเสธพร้อมข้อความ) ไม่ค้างหรือพัง <span class="p as">ร่าง</span></td><td>Hub ล่มสั้น ๆ ลูกค้าส่วนใหญ่ไม่รู้ตัว</td></tr>
+</table></div>
+<p class="mut">ทำไมใช้ p95 ไม่ใช้ค่าเฉลี่ย: ค่าเฉลี่ยอาจซ่อนลูกค้า 1 ใน 10 ที่รอนาน p95 บอกว่า 95 จาก 100 คำขอได้คำตอบภายในเวลานี้ · เป้าความพร้อมใช้ 99.5% ต่อเดือนของทางชำระเงินใน PRD เขียนไว้สำหรับจ่ายผ่าน QR ซึ่งยังไม่ได้ทำ จึงไม่ใช้ในรอบนี้</p>
+
+<h2 id="tests"><span class="n">05</span>ชุดทดสอบ</h2>
+<p>ก่อนทุกรอบรัน <b>Smoke</b> 1–2 ผู้ใช้จำลอง 5 นาที ทุกเส้นทาง ต้องไม่มี error เลย และตัวกันยิงผิดที่ต้องปฏิเสธ URL ที่ไม่ใช่ UAT</p>
+<h3>5A · Load: ช่วงใช้งานปกติ (ตอบ Q1)</h3>
+<div class="tw"><table><tr><th>รายการ</th><th>ค่า</th></tr><tr><td>โหลด</td><td>ไต่ 10 นาทีถึง L1 → คงไว้ 30 นาที → ทำซ้ำที่ L2</td></tr><tr><td>สัดส่วน</td><td>J1–J6 ตาม D3 · คนเปิดเว็บมี think time 3–10 วิ · ระบบอื่นยิงตามความถี่จริงใน D1</td></tr><tr><td>ผ่านเมื่อ</td><td>NFR-P1 · PT-1 · PT-4 ผ่านตลอดช่วงคงที่ · รายงาน p95 แยกเส้นดูสิทธิ์รวม · ดาวน์โหลด · ข้อมูลผู้ใช้</td></tr><tr><td>วัดเพิ่ม</td><td>CPU/หน่วยความจำของ API และหน้าเว็บ · CPU ถูกบีบหรือไม่ · connection ฐานข้อมูล · เวลาตอบของล็อกอินกลาง</td></tr></table></div>
+<h3>5B · Stress: Hub รับลูกค้าได้กี่ราย (ตอบ Q2)</h3>
+<p>เริ่มที่ L1 เพิ่มทีละ 25% ทุก 10 นาที จน PT-1 หรือ PT-4 ไม่ผ่าน · รายงาน "รับได้ X คำขอ/วิ ≈ ลูกค้า Y ราย" (แปลงกลับด้วย D2) และส่วนไหนตันก่อน (CPU API · ฐานข้อมูล · ล็อกอินกลาง) · หยุดโหลดแล้วต้องกลับมาปกติเองภายใน 5 นาทีโดยไม่ restart · UAT มีเครื่องเดียว ตัวเลขที่ได้คือ "ต่อเครื่อง" production มีหลายเครื่อง ต้องแปลงเอง</p>
+<h3>5C · Spike: คนแห่เข้าพร้อมกัน (ตอบ Q3 · Q4)</h3>
+<div class="tw"><table><tr><th>รหัส</th><th>สถานการณ์</th><th>จำลอง</th><th>สิ่งที่ต้องดู</th></tr>
+<tr><td class="c b">S1</td><td>เช้าที่ลูกค้าเปิดแอปพร้อมกัน / หลังประกาศแคมเปญ</td><td>ล็อกอิน + ดึงสิทธิ์ L2 × 3 ภายใน 5 นาที (ต้องได้อนุญาต D-4)</td><td>ล็อกอินกลางเป็นของที่ทุก product ใช้ร่วม · ตอนนี้ถ้าล็อกอินกลางล้น หน้าเว็บขึ้น "อีเมลหรือรหัสผ่านไม่ถูกต้อง" (TKH-335) ลูกค้าจะคิดว่าพิมพ์ผิด</td></tr>
+<tr><td class="c b">S2</td><td>แคมเปญโค้ดส่วนลดมีโควตา</td><td>L3: ซื้อพร้อมกัน 500 รายการด้วยโค้ดที่มีโควตา ระหว่าง 5A L2 วิ่งอยู่</td><td>NFR-C1 · NFR-C2 · ล็อกอินและตรวจ token ของ product อื่นไม่ช้าลง</td></tr>
+<tr><td class="c b">S3</td><td>ทุกระบบลืมคำตอบพร้อมกัน</td><td>J1 จากทุกระบบยิงพร้อมกันใน 1 นาที (เหมือน restart/deploy พร้อมกัน)</td><td>ตรวจสิทธิ์ยังผ่าน PT-1 · ไม่มี timeout เกิน 3 วิ (ระบบ Live ตัดที่ 3 วิ)</td></tr></table></div>
+<h3>5D · Soak: เปิดทิ้งทั้งวัน (ตอบ Q5)</h3>
+<div class="tw"><table><tr><th>โหลด</th><th>ระยะเวลา</th><th>ผ่านเมื่อ</th></tr><tr><td>L1 คงที่</td><td>6–8 ชม. ครอบงานเบื้องหลังทุกชนิดอย่างน้อยหนึ่งรอบ (โปรโมชันทุก 5 นาที · CRM · งานคีย์ AI)</td><td>p95 ชั่วโมงสุดท้ายแย่กว่าชั่วโมงแรกไม่เกิน 20% · หน่วยความจำไม่โตต่อเนื่อง · ไม่มี restart · connection ฐานข้อมูลไม่รั่ว · ตารางบันทึกการตรวจ token ไม่ทำให้ช้าลง</td></tr></table></div>
+<h3>5E · ทางเงินและสิทธิ์ภายใต้โหลด (ตอบ Q6)</h3>
+<p>รันพร้อม 5A L2 แล้ว <b>ตรวจข้อมูลหลังจบ</b> ไม่ใช่แค่เวลาตอบ</p>
+<div class="tw"><table><tr><th>ตรวจ</th><th>ต้องได้</th></tr>
+<tr><td>โควตาโค้ดส่วนลด 100 / ซื้อพร้อมกัน 150</td><td>สำเร็จ 100 พอดี · คนที่เหลือเห็นข้อความโควตาหมด (Story 5.2)</td></tr>
+<tr><td>งบโปรโมชันหลังจบรอบและหลังกระทบยอด 5 นาที</td><td>งบที่ใช้ = ผลรวมการใช้โค้ด (NFR-NEW6) · ไม่มีแจ้งเตือนยอดเพี้ยน</td></tr>
+<tr><td>ส่งยอดที่ไม่ตรงราคาจริง</td><td>ถูกปฏิเสธ ไม่สร้างรายการชำระ</td></tr>
+<tr><td>กดซื้อซ้ำหลายครั้งพร้อมกันด้วยบัญชีเดียว</td><td>บันทึกว่าได้รายการรอชำระซ้ำหรือไม่ (โค้ดเขียนไว้ว่ายอมรับได้ใน v1) · รายงานเป็นความเสี่ยง ไม่ใช่ FAIL จนกว่าจะเคาะ</td></tr>
+<tr><td>ยกเลิก/ปล่อยรายการชำระหมดอายุ</td><td>คืนโควตาและงบครบ</td></tr>
+<tr><td>CS 2 คนยืนยันสลิปเดียวกันพร้อมกัน</td><td>เปิดสิทธิ์ครั้งเดียว · ส่งค่าคอมครั้งเดียว · ใบเสร็จใบเดียว เลขไม่ซ้ำไม่ข้าม</td></tr>
+<tr><td>สิทธิ์หมดอายุ / ถอดสมาชิกออกจากทีม ระหว่างโหลด</td><td>ระบบอื่นถามสิทธิ์รอบถัดไปได้ "ไม่มีสิทธิ์" ทันที (ผ่อนผัน 0 ตาม PRD) · "รอชำระ" ไม่ถือเป็นสิทธิ์</td></tr></table></div>
+<h3>5F · Degradation: Hub หรือระบบเสริมมีปัญหา (ตอบ Q7)</h3>
+<div class="tw"><table><tr><th>รหัส</th><th>เหตุการณ์ที่จำลอง</th><th>สิ่งที่ลูกค้าควรเห็น</th><th>เกณฑ์</th></tr>
+<tr><td class="c b">F1</td><td>Hub ตอบช้ากว่า 3 วิ ระหว่าง L1</td><td>Live/Rerun/Insight/Post ใช้คำตอบที่จำไว้ หรือแจ้งให้ลองใหม่</td><td>PT-6 · ไม่มีแอปค้าง</td></tr>
+<tr><td class="c b">F2</td><td>Hub ไม่ตอบ 15 นาที</td><td>ตามตาราง D1: Live ใช้โควตาเก่า 10 นาทีแล้วปฏิเสธ · Rerun บนเครื่องใช้ต่อได้ · Insight ใช้ข้อมูลที่มี</td><td>PT-6 · เมื่อ Hub กลับ ทุกระบบกลับปกติเองภายใน 5 นาที</td></tr>
+<tr><td class="c b">F3</td><td>ล็อกอินกลางตอบช้า/error</td><td>ข้อความบอกว่าระบบมีปัญหา ไม่ใช่ "รหัสผ่านไม่ถูกต้อง"</td><td>ตอนนี้คาดว่าไม่ผ่าน (TKH-335 ยังเปิด) · บันทึกเป็นความเสี่ยง</td></tr>
+<tr><td class="c b">F4</td><td>CRM / ระบบค่าคอม / อีเมล (stub) ตอบ 5xx</td><td>CS ยืนยันสลิปได้ ลูกค้าได้สิทธิ์</td><td>รายการรอส่งซ้ำ ไม่หาย</td></tr></table></div>
+
+<h2 id="env"><span class="n">06</span>สภาพแวดล้อมและข้อมูลทดสอบ</h2>
+<div class="card warn"><b>รันบน UAT เท่านั้น <span class="p ok">ตกลงแล้ว 24 พ.ย.</span></b><ul><li>UAT อยู่บนเครื่องชุดเดียวกับ production · ชุดหนัก (5B · 5C · 5D) ต้องนัดนอกเวลาทำการ และให้ DevOps เฝ้า production พร้อมปุ่มหยุดทันที (D-1)</li><li>ฐานข้อมูลและล็อกอินกลางใช้ร่วมทุก product · ต้องนัดไม่ให้ซ้อนกับรอบยิงโหลดของระบบอื่น (เช่น TAKRA-1932/1935 ของ Live ที่ใช้ทีม <code>[LOADTEST]</code> ของ Hub)</li><li>UAT มีเครื่องเดียว ไม่ขยายอัตโนมัติ · production มีหลายเครื่อง ตัวเลข 5B จึงเป็น "ต่อเครื่อง" ต้องแปลงก่อนตอบ Q2</li><li>จด build ที่ deploy อยู่และขนาดเครื่องของรอบนั้นทุกครั้ง</li></ul></div>
+<h3>ข้อมูลทดสอบ</h3>
+<div class="tw"><table><tr><th>ข้อมูล</th><th>จำนวน</th><th>หมายเหตุ</th></tr>
+<tr><td>บัญชีลูกค้าทดสอบ</td><td>ผู้ใช้จำลองสูงสุด (L4) + 20%</td><td>1 ผู้ใช้จำลอง = 1 บัญชี · แบ่งตามแพ็กเกจจริง · ล็อกอินครั้งเดียวต่อรอบ</td></tr>
+<tr><td>ทีมและสมาชิก</td><td>ขนาดใกล้ของจริง</td><td>ใช้ทีม <code>[LOADTEST]</code> ร่วมกับรอบของ Live ได้ถ้านัดเวลาไม่ซ้อน</td></tr>
+<tr><td>สิทธิ์แพ็กเกจ</td><td>ทุกบัญชียังไม่หมดอายุ</td><td>ให้ผ่านแอดมิน ไม่ผ่านสลิปจริง</td></tr>
+<tr><td>โค้ดส่วนลดทดสอบ</td><td>โควตา 100 และ 500</td><td>ตั้งชื่อขึ้นต้นด้วยคำที่บอกว่าเป็นของทดสอบ ลบหลังจบรอบ</td></tr>
+<tr><td>รูปสลิป</td><td>jpg/png 0.5–5 MB</td><td>สลิปปลอมสำหรับทดสอบเท่านั้น</td></tr>
+<tr><td>บัญชี CS</td><td>2–3 บัญชี</td><td>J5 และเคสยืนยันพร้อมกันใน 5E</td></tr></table></div>
+<h3>กลไกที่จะมองเครื่องมือทดสอบเป็นผู้บุกรุก</h3>
+<p>ถ้าไม่เตรียม ผลจะเต็มไปด้วย error ที่ไม่ใช่ปัญหาความเร็ว (ค่าตัวเลขอยู่ในโค้ด/รายงาน DevOps)</p>
+<div class="tw"><table><tr><th>กลไก</th><th>ถ้าเกิน</th><th>ต้องทำ</th></tr>
+<tr><td>ตัวกันเดาโค้ดส่วนลด (นับครั้งที่ผิด ต่อผู้ใช้)</td><td>หน่วงเพิ่มแล้ว 429</td><td>ใช้โค้ดที่ถูกใน S2 · รายงาน 429 แยกจาก error</td></tr>
+<tr><td>เพดานฟอร์มติดต่อ / สอบถาม (ต่อ IP และรวม)</td><td>429</td><td>ไม่ยิงฟอร์มเหล่านี้ (ส่งข้อความถึงทีมจริง)</td></tr>
+<tr><td>ทดลองใช้ฟรี 1 ครั้งต่อผู้ใช้ต่อ product</td><td>ทดลองซ้ำไม่ได้</td><td>ไม่ใช้ทดลองใช้ในชุดโหลด</td></tr>
+<tr><td>ล็อกอินกลางล็อกบัญชีเมื่อพลาดซ้ำ</td><td>บัญชีทดสอบถูกล็อก</td><td>ใช้รหัสถูกเสมอ · ถาม DevOps ค่าล็อกก่อน S1</td></tr>
+<tr><td>token ต่ออายุแบบใช้ครั้งเดียว</td><td>หลายผู้ใช้จำลองใช้ร่วมกันแล้วหลุด</td><td>1 ผู้ใช้จำลอง = 1 บัญชี · ไม่แชร์ token</td></tr>
+<tr><td>Cloudflare หน้า Hub</td><td>ถูก challenge</td><td>ตกลงกับ DevOps ว่ายิงผ่าน Cloudflare หรือตรงที่เครื่อง และจดไว้ในผลทุกรอบ</td></tr></table></div>
+<h3>ระบบภายนอก: ต้องปิดหรือเป็น stub ทั้งหมด (D-5)</h3>
+<div class="tw"><table><tr><th>ระบบ</th><th>เกิดตอนไหน</th><th>ทำไมห้ามยิงจริง</th></tr>
+<tr><td>Telegram</td><td>ทุกครั้งที่ลูกค้าแนบสลิป · ฟอร์มติดต่อ</td><td>ข้อความถึงกลุ่มทีมจริง</td></tr>
+<tr><td>อีเมล (AWS SES)</td><td>ใบเสร็จหลัง CS ยืนยัน · ติดต่อ · แคมเปญ</td><td>ถึงคนจริง และกินโควตาอีเมลที่ใช้ร่วม</td></tr>
+<tr><td>ล็อกอินกลาง: สมัคร/ลืมรหัส/ยืนยันอีเมล</td><td>J6</td><td>สร้างบัญชีจริงและส่งอีเมลจริง · ใช้บัญชีที่สร้างไว้แล้วแทนการสมัครใหม่</td></tr>
+<tr><td>ระบบค่าคอม affiliate</td><td>CS ยืนยันสลิป</td><td>ยอดปลอมถูกนับค่าคอม</td></tr>
+<tr><td>CRM</td><td>สิทธิ์/การชำระเปลี่ยน</td><td>ข้อมูลทดสอบกลายเป็นลูกค้าจริงใน CRM</td></tr>
+<tr><td>คีย์ AI (LLM gateway) · สรุป "มีอะไรใหม่"</td><td>ระบบอื่นขอคีย์ · แอดมิน</td><td>ใช้เครดิตจริงของบริษัท</td></tr>
+<tr><td>Sentry</td><td>ทุกคำขอ</td><td>event พุ่ง · ขอ DevOps ลดอัตราเก็บช่วงทดสอบ</td></tr></table></div>
+
+<h2 id="decisions"><span class="n">07</span>เรื่องที่ต้องตัดสินก่อนเริ่มทดสอบ</h2>
+<div class="tw"><table><tr><th>#</th><th>ต้องตัดสิน</th><th>ผู้ตัดสิน</th><th>กระทบ</th><th>สถานะ</th></tr>
+<tr><td class="c b">D-1</td><td>ช่วงเวลารันบน UAT (นอกเวลาทำการ) · ใครเฝ้า production · ปุ่มหยุด · นัดไม่ซ้อนกับรอบของระบบอื่น</td><td>เจ้าของ + DevOps</td><td>ทุกชุด</td><td><span class="p ok">UAT เท่านั้น 24 พ.ย.</span> <span class="p wt">รอนัดเวลา</span></td></tr>
+<tr><td class="c b">D-2</td><td>จำนวนลูกค้าเป้า (รวมทุก product) สำหรับ L2 ภายในเมื่อไร</td><td>เจ้าของ + BA</td><td>5A · 5C · 5E</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">D-3</td><td>นิยาม "โหลดปกติ" ของ NFR-P1 และรับ PT-1…PT-6 ตามที่เสนอหรือปรับ</td><td>เจ้าของ + TL</td><td>ข้อ 4</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">D-4</td><td>อนุญาตยิงล็อกอินกลางที่ใช้ร่วมทุก product ไหม แค่ไหน ใครดูแล</td><td>DevOps + TL</td><td>5C S1 · F3</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">D-5</td><td>บน UAT ปิดหรือชี้ stub: Telegram · อีเมล · CRM · ค่าคอม · คีย์ AI ได้ไหม ใครทำ · สคริปต์ k6 อยู่ repo ไหน (Dev เขียน)</td><td>TL + DevOps</td><td>5E · 5F · แผนงาน</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">D-6</td><td>ข้อขัดแย้งในเอกสาร: ช่วงผ่อนผันหลังหมดอายุ (7 วัน หรือ 0) · เวลารอล็อกโควตา (3 วิ หรือ 1 วิ) · ซื้อซ้ำพร้อมกันได้รายการรอชำระซ้ำ ยอมรับได้ไหม</td><td>เจ้าของ + TL</td><td>5E</td><td><span class="p wt">รอ</span></td></tr>
+<tr><td class="c b">D-7</td><td>รอบทดสอบซ้ำ: ก่อนแคมเปญใหญ่ทุกครั้ง หรือทุกไตรมาส</td><td>เจ้าของ</td><td>แผนงาน</td><td><span class="p wt">รอ</span></td></tr>
+</table></div>
+
+<h2 id="plan"><span class="n">08</span>แผนการทำงาน</h2>
+<div class="tw"><table><tr><th>ผู้รับผิดชอบ</th><th>งาน</th></tr>
+<tr><td class="b">BA (ร่วมกับเจ้าของ)</td><td>ช่อง A–E · สัดส่วน J1–J6 · เกณฑ์ข้อ 4 · แปลผลเป็นภาษาธุรกิจ</td></tr>
+<tr><td class="b">Dev</td><td>สคริปต์ k6 J1–J6 + S1–S3 · ตัวกันยิงผิดที่ · บัญชีและข้อมูลทดสอบ · stub ภายนอก</td></tr>
+<tr><td class="b">DevOps</td><td>access log/บันทึกการตรวจสิทธิ์สำหรับช่อง B–E · ช่วงเวลา UAT · กราฟ CPU/หน่วยความจำ/ฐานข้อมูล/ล็อกอินกลาง · ปุ่มหยุด · อนุญาต D-4</td></tr>
+<tr><td class="b">QA</td><td>รันตามแผน · ยืนยันผลกับเกณฑ์ · ตรวจข้อมูลทางเงินหลังจบ 5E · กรอกตารางผลข้อ 9 · เปิดบั๊ก (ค้นซ้ำก่อนทุกครั้ง)</td></tr>
+<tr><td class="b">เจ้าของ</td><td>เคาะ D-1…D-7 · อนุมัติวันเวลารัน</td></tr></table></div>
+<h3>ระยะ 0 · เก็บข้อมูล</h3>
+<div class="tw"><table><tr><th>#</th><th>งาน</th><th>ผู้รับผิดชอบ</th><th>สถานะ</th><th>ผลลัพธ์</th></tr>
+<tr><td class="c">0.1</td><td>จำนวนลูกค้าที่มีแพ็กเกจล่าสุด แยกตาม product (A)</td><td>BA</td><td><span class="p wt">รอ</span></td><td>ช่อง A</td></tr>
+<tr><td class="c">0.2</td><td>access log 14 วัน: รายชั่วโมง · แยกคนเปิดเว็บกับระบบอื่น · แยกตามเส้นทาง · 429/5xx</td><td>DevOps</td><td><span class="p wt">รอ</span></td><td>ช่อง B · C · E · G · ชั่วโมงพีค</td></tr>
+<tr><td class="c">0.3</td><td>สัดส่วน J1–J6 จาก 0.2</td><td>BA</td><td><span class="p no">ยังไม่เริ่ม</span></td><td>D3</td></tr>
+<tr><td class="c">0.4</td><td>สรุปผลยิงรอบ ก.ค.–ส.ค. ให้ทีม (ภายใน)</td><td>DevOps</td><td><span class="p ok">มีรายงานแล้ว</span></td><td>baseline เทียบรอบใหม่</td></tr>
+<tr><td class="c">0.5</td><td>ค่าล็อกบัญชีของล็อกอินกลาง · ทางยิง (ผ่าน Cloudflare หรือตรง)</td><td>DevOps</td><td><span class="p no">ยังไม่เริ่ม</span></td><td>เตรียม S1</td></tr></table></div>
+<h3>ระยะ 1–4</h3>
+<div class="tw"><table><tr><th>ระยะ</th><th>งาน</th><th>ผู้รับผิดชอบ</th><th>ขึ้นกับ</th><th>ผลลัพธ์</th></tr>
+<tr><td class="c">1</td><td>เคาะ D-1…D-7</td><td>เจ้าของ · TL · DevOps</td><td>ระยะ 0</td><td>เกณฑ์และขอบเขต final</td></tr>
+<tr><td class="c">2</td><td>stub ภายนอก · บัญชี/ทีม/โค้ดส่วนลดทดสอบ · สคริปต์ k6 · Dev ส่งสคริปต์พร้อมรุ่น</td><td>Dev · DevOps</td><td>ระยะ 1</td><td>พร้อมรัน</td></tr>
+<tr><td class="c">3</td><td>Smoke → 5A L1 → 5A L2 + 5E → 5C S1–S3 → 5B → 5D → 5F (ชุดหนักตามช่วงเวลา D-1)</td><td>QA (+ DevOps เฝ้า)</td><td>ระยะ 2</td><td>ตารางผลการรันข้อ 9</td></tr>
+<tr><td class="c">4</td><td>สรุปภาษาธุรกิจ · Go / No-Go · เปิดตั๋วความเสี่ยง · คอมเมนต์ผลใน Jira (ในนาม Wanlee T)</td><td>BA · QA</td><td>ระยะ 3</td><td>จำนวนลูกค้าที่รับได้ · งบ infra · ความเสี่ยง</td></tr></table></div>
+<div class="card"><b>Gate ระหว่างระยะ:</b> 1→2 D-1, D-4, D-5 ปิดแล้ว · 2→3 smoke ผ่านทุกเส้นทาง + ตัวกันยิงผิดที่ปฏิเสธ URL ที่ไม่ใช่ UAT + stub ครบ · 3→4 ตารางผลครบทุกแถวที่รันได้<br><b>ทดสอบซ้ำเมื่อ:</b> ก่อนแคมเปญโค้ดส่วนลดใหญ่ · เพิ่ม product ใหม่ที่ถามสิทธิ์จาก Hub · ระบบอื่นเปลี่ยนความถี่การถามหรือเวลาจำคำตอบ · เปลี่ยนขนาด/จำนวนเครื่อง หรือย้ายตัวกันเดาไปที่เก็บกลาง · เปิดจ่ายผ่าน QR</div>
+
+<h2 id="results"><span class="n">09</span>ตารางผลการรัน</h2>
+<div class="card"><ul><li><b>รันบน UAT เท่านั้น</b> ผลทุกแถวคือผลบน UAT · ยังไม่มีผลจริง รอสคริปต์จาก Dev แล้ว QA รันและกรอก</li><li>คอลัมน์ "เกณฑ์ผ่าน" ลอกจากข้อ 4–5 ห้ามแก้ให้ตรงผล · ไม่ผ่านให้ใส่เลขตั๋วบั๊กในหมายเหตุ</li><li>"ค่าประมาณ" ต้องเขียนวิธีประมาณในหมายเหตุ · "รันไม่ได้/ส่งกลับ Dev" ใช้เมื่อสคริปต์ผิดหรือยิงผิดที่</li><li>ที่กรอกเก็บในเบราว์เซอร์นี้เท่านั้น กด "ส่งออก CSV" เพื่อแนบ Jira หรือส่งต่อ</li></ul></div>
+<div class="bar"><span id="tot">รันแล้ว 0/0</span><button type="button" id="csv">ส่งออก CSV</button><button type="button" id="clr">ล้างที่กรอก</button></div>
+<div class="tw"><table class="res"><tr><th>รหัส</th><th>สถานการณ์</th><th>เกณฑ์ผ่าน</th><th>สถานะ</th><th>ค่าที่วัดได้</th><th>วันที่รัน</th><th>รุ่นสคริปต์ (Dev)</th><th>หมายเหตุ / บั๊ก</th></tr>
+<tr class="grp"><td colspan="8">ก่อนทุกรอบ</td></tr>
+<tr data-k="SM"><td class="b">SM</td><td>Smoke 1–2 ผู้ใช้จำลอง 5 นาที ทุกเส้นทาง J1–J6</td><td><ul class="cr"><li>error 0</li><li>ตัวกันยิงผิดที่ปฏิเสธ URL ที่ไม่ใช่ UAT</li><li>stub ภายนอกครบ (ข้อ 6)</li></ul></td></tr>
+<tr class="grp"><td colspan="8">5A · Load ช่วงใช้งานปกติ (Q1)</td></tr>
+<tr data-k="A1"><td class="b">A1</td><td>ไต่ 10 นาทีถึง L1 แล้วคงไว้ 30 นาที · J1–J6 + ระบบอื่นตามความถี่จริง</td><td><ul class="cr"><li>ตรวจ token p95 &lt;200 ms (NFR-P1)</li><li>หน้าอ่าน p95 &lt;500 ms · p99 &lt;1 วิ (PT-1)</li><li>error &lt;1% ไม่นับ 429 (PT-4)</li><li>รายงาน p95 แยก ดูสิทธิ์รวม · ดาวน์โหลด · ข้อมูลผู้ใช้</li></ul></td></tr>
+<tr data-k="A2"><td class="b">A2</td><td>ทำซ้ำ A1 ที่ L2 (เป้าโต D-2)</td><td><ul class="cr"><li>เกณฑ์เดียวกับ A1</li></ul></td></tr>
+<tr class="grp"><td colspan="8">5B · Stress รับลูกค้าได้กี่ราย (Q2)</td></tr>
+<tr data-k="B1"><td class="b">B1</td><td>เริ่ม L1 เพิ่มทีละ 25% ทุก 10 นาที จน PT-1 หรือ PT-4 ไม่ผ่าน</td><td><ul class="cr"><li>รายงาน: รับได้ __ คำขอ/วิ ≈ ลูกค้า __ ราย ต่อเครื่อง</li><li>ระบุส่วนที่ตันก่อน</li></ul></td></tr>
+<tr data-k="B2"><td class="b">B2</td><td>หยุดโหลดหลัง B1</td><td><ul class="cr"><li>กลับมาปกติเองภายใน 5 นาที ไม่ต้อง restart</li></ul></td></tr>
+<tr class="grp"><td colspan="8">5C · Spike คนแห่เข้าพร้อมกัน (Q3 · Q4)</td></tr>
+<tr data-k="S1"><td class="b">S1</td><td>ล็อกอิน + ดึงสิทธิ์ L2 × 3 ภายใน 5 นาที (หลังได้อนุญาต D-4)</td><td><ul class="cr"><li>ล็อกอิน p95 ≤3 วิ (PT-2)</li><li>ไม่มี "อีเมลหรือรหัสผ่านไม่ถูกต้อง" กับบัญชีที่ถูก</li><li>product อื่นยังล็อกอินได้</li></ul></td></tr>
+<tr data-k="S2"><td class="b">S2</td><td>ซื้อพร้อมกัน 500 รายการด้วยโค้ดที่มีโควตา ระหว่าง A2</td><td><ul class="cr"><li>ไม่ล่ม · deadlock 0 (NFR-C1)</li><li>ล็อกอินและตรวจ token ยังผ่าน PT-2 · NFR-P1</li><li>พลาดเพราะหนาแน่นเห็นข้อความให้ลองใหม่</li><li>สร้างรายการชำระ p95 ≤3 วิ (PT-3)</li></ul></td></tr>
+<tr data-k="S3"><td class="b">S3</td><td>ทุกระบบถามสิทธิ์พร้อมกันใน 1 นาที (เหมือน restart/deploy พร้อมกัน)</td><td><ul class="cr"><li>ตรวจสิทธิ์ผ่าน PT-1</li><li>ไม่มีคำขอเกิน 3 วิ</li></ul></td></tr>
+<tr class="grp"><td colspan="8">5D · Soak เปิดทิ้งทั้งวัน (Q5)</td></tr>
+<tr data-k="D1"><td class="b">D1</td><td>L1 คงที่ 6–8 ชม. ครอบงานเบื้องหลังทุกชนิด</td><td><ul class="cr"><li>p95 ชม.สุดท้ายแย่กว่า ชม.แรก ≤20%</li><li>หน่วยความจำไม่โตต่อเนื่อง · ไม่ restart</li><li>connection ฐานข้อมูลไม่รั่ว</li></ul></td></tr>
+<tr class="grp"><td colspan="8">5E · ทางเงินและสิทธิ์ภายใต้โหลด (Q6) · ตรวจข้อมูลหลังจบ</td></tr>
+<tr data-k="E1"><td class="b">E1</td><td>โค้ดโควตา 100 · ซื้อพร้อมกัน 150</td><td><ul class="cr"><li>สำเร็จ 100 พอดี (Story 5.2)</li><li>ที่เหลือเห็นข้อความโควตาหมด แยกจากระบบหนาแน่น</li></ul></td></tr>
+<tr data-k="E2"><td class="b">E2</td><td>หลังจบรอบ + หลังกระทบยอด 5 นาที</td><td><ul class="cr"><li>งบที่ใช้ = ผลรวมการใช้โค้ด (NFR-NEW6)</li><li>ไม่มีแจ้งเตือนยอดเพี้ยน</li></ul></td></tr>
+<tr data-k="E3"><td class="b">E3</td><td>ส่งยอดไม่ตรงราคา · ยกเลิก/ปล่อยรายการหมดอายุ</td><td><ul class="cr"><li>ยอดไม่ตรงถูกปฏิเสธ</li><li>ยกเลิก/หมดอายุคืนโควตาและงบครบ</li></ul></td></tr>
+<tr data-k="E4"><td class="b">E4</td><td>บัญชีเดียวกดซื้อซ้ำหลายครั้งพร้อมกัน</td><td><ul class="cr"><li>จดจำนวนรายการรอชำระที่ได้ (รอเคาะ D-6)</li></ul></td></tr>
+<tr data-k="E5"><td class="b">E5</td><td>CS 2 คนยืนยันสลิปเดียวกันพร้อมกัน</td><td><ul class="cr"><li>เปิดสิทธิ์ 1 ครั้ง · ค่าคอม 1 ครั้ง</li><li>ใบเสร็จ 1 ใบ เลขไม่ซ้ำไม่ข้าม</li><li>แนบสลิป p95 ≤5 วิ (PT-3)</li></ul></td></tr>
+<tr data-k="E6"><td class="b">E6</td><td>สิทธิ์หมดอายุ / ถอดสมาชิก ระหว่างโหลด</td><td><ul class="cr"><li>ระบบอื่นได้ "ไม่มีสิทธิ์" ในการถามรอบถัดไป</li><li>"รอชำระ" ไม่ถือเป็นสิทธิ์</li></ul></td></tr>
+<tr class="grp"><td colspan="8">5F · Hub หรือระบบเสริมมีปัญหา (Q7)</td></tr>
+<tr data-k="F1"><td class="b">F1</td><td>Hub ตอบช้ากว่า 3 วิ ระหว่าง L1</td><td><ul class="cr"><li>ระบบอื่นใช้คำตอบที่จำไว้หรือแจ้งให้ลองใหม่ ไม่ค้าง (PT-6)</li></ul></td></tr>
+<tr data-k="F2"><td class="b">F2</td><td>Hub ไม่ตอบ 15 นาที แล้วกลับมา</td><td><ul class="cr"><li>แต่ละระบบทำตามตาราง D1</li><li>กลับปกติเองภายใน 5 นาทีหลัง Hub กลับ</li></ul></td></tr>
+<tr data-k="F3"><td class="b">F3</td><td>ล็อกอินกลางตอบช้า/error</td><td><ul class="cr"><li>ข้อความบอกว่าระบบมีปัญหา ไม่ใช่รหัสผิด (คาดว่าไม่ผ่าน · TKH-335)</li></ul></td></tr>
+<tr data-k="F4"><td class="b">F4</td><td>CRM / ค่าคอม / อีเมล (stub) ตอบ 5xx</td><td><ul class="cr"><li>CS ยืนยันได้ ลูกค้าได้สิทธิ์</li><li>รายการรอส่งซ้ำ ไม่หาย</li></ul></td></tr>
+</table></div>
+<h3>เกณฑ์ Go / No-Go</h3>
+<div class="tw"><table><tr><th>ผล</th><th>เงื่อนไข</th><th>ความหมายทางธุรกิจ</th></tr>
+<tr><td><span class="p ok">Go</span></td><td>A1–A2 ผ่าน · 5E ไม่มีข้อผิดพลาดทางเงิน · S2 ผ่าน · F1–F2 ระบบอื่นไม่ค้าง</td><td>รับแคมเปญและลูกค้าตามเป้าได้</td></tr>
+<tr><td><span class="p wt">Go แบบมีเงื่อนไข</span></td><td>A1 ผ่าน แต่ A2 หรือ S1/S2 ไม่ผ่าน หรือ F3 ไม่ผ่าน</td><td>ขายได้ แต่ต้องเพิ่มเครื่องก่อนแคมเปญ หรือคุมจังหวะประกาศแคมเปญ</td></tr>
+<tr><td><span class="p no">No-Go</span></td><td>A1 ไม่ผ่าน หรือ 5E มีข้อผิดพลาดทางเงินแม้แต่ครั้งเดียว</td><td>เลื่อนแคมเปญ / แก้ก่อนเพิ่มลูกค้า</td></tr></table></div>
+
+<h2 id="risks"><span class="n">10</span>ความเสี่ยงและเรื่องที่พบระหว่างเก็บข้อมูล</h2>
+<div class="tw"><table><tr><th>ความเสี่ยง</th><th>ผลต่อธุรกิจ</th><th>ทำต่อ</th></tr>
+<tr><td>Hub เป็นจุดเดียวที่ทุก product ถามสิทธิ์ และบางระบบถามทุกคำขอ</td><td>Hub ช้า = ลูกค้าทุก product ช้าพร้อมกัน</td><td>5A · S3 · F1–F2</td></tr>
+<tr><td>ล็อกอินกลางใช้ร่วมทุก product และตอนล้นหน้าเว็บบอกว่า "รหัสผ่านไม่ถูกต้อง" (TKH-335)</td><td>วันแคมเปญลูกค้าคิดว่าพิมพ์ผิด แจ้ง CS จำนวนมาก</td><td>D-4 · S1 · F3 · ติดตาม TKH-335</td></tr>
+<tr><td>UAT อยู่บนเครื่องชุดเดียวกับ production และใช้ฐานข้อมูล/ล็อกอินกลางร่วม</td><td>ทดสอบแล้วลูกค้าจริงช้าหรือล่ม</td><td>D-1 · นัดนอกเวลา · DevOps เฝ้า</td></tr>
+<tr><td>ตัวกันเดาโค้ดส่วนลดและตัวจำกัดฟอร์มนับแยกต่อเครื่อง</td><td>ขยายเครื่องแล้วเพดานจริงคูณตามจำนวนเครื่อง กันการเดาได้น้อยลง</td><td>บันทึกจำนวนเครื่องทุกรอบ · เปิดตั๋วถ้าต้องย้ายไปที่เก็บกลาง</td></tr>
+<tr><td>การยิงรอบก่อนวัดแค่หน้าข้อมูลผู้ใช้ ซึ่งเป็น "พื้น" ไม่ใช่ "เพดาน"</td><td>ตัวเลขเดิมดูดีเกินจริง ตัดสินใจเรื่องเครื่องผิดได้</td><td>A1 รายงาน p95 แยกเส้นหนัก</td></tr>
+<tr><td>กดซื้อซ้ำพร้อมกันอาจได้รายการรอชำระซ้ำ (โค้ดยอมรับไว้ใน v1)</td><td>ลูกค้าโอนซ้ำ CS ต้องคืนเงินเอง</td><td>E4 · D-6</td></tr>
+<tr><td>ทุกการตรวจ token เขียนบันทึกลงฐานข้อมูลหนึ่งแถว</td><td>ใช้งานนานตารางโต ระบบช้าลงเรื่อย ๆ</td><td>D1 Soak · ดูขนาดตารางก่อน/หลัง</td></tr>
+<tr><td>เอกสารกับโค้ดขัดกัน (ผ่อนผัน 7 วัน/0 · เวลารอล็อก 3/1 วิ)</td><td>ทดสอบผ่านตามโค้ด แต่ผิดตามที่ตกลงกับลูกค้า</td><td>D-6</td></tr>
+<tr><td>ยังไม่มีตัวเลขการใช้งานจริง (ช่อง A–E)</td><td>ไม่รู้ว่าต้องเพิ่มเครื่องเมื่อไร</td><td>งาน 0.1–0.3</td></tr>
+</table></div>
+
+<h2 id="glossary"><span class="n">A</span>คำศัพท์</h2>
+<div class="tw"><table><tr><th>คำ</th><th>ความหมาย</th></tr>
+<tr><td>Smoke / Load / Stress / Spike / Soak / Degradation</td><td>ยิงเบาเช็คความพร้อม / ยิงระดับที่คาดว่าจะเจอ / เพิ่มจนแตก / พุ่งในไม่กี่นาที / ยิงยาวหลายชั่วโมง / ทำให้ระบบเสริมมีปัญหาแล้วดูงานหลัก</td></tr>
+<tr><td>p50 / p95 / p99</td><td>เวลาที่คำขอ 50 / 95 / 99 จาก 100 ครั้งได้คำตอบภายในนั้น · แผนนี้ใช้ p95 เป็นหลัก</td></tr>
+<tr><td>Error rate · 429 · 5xx</td><td>สัดส่วนคำขอที่ล้มเหลว · 429 = ระบบตั้งใจจำกัด ไม่นับเป็น error · 5xx/timeout = ผิดพลาดจริง</td></tr>
+<tr><td>คำขอ/วิ (RPS) · ผู้ใช้จำลอง (VU) · think time</td><td>สิ่งที่เครื่องรู้สึกจริง · ผู้ใช้ปลอมหนึ่งคนในเครื่องมือทดสอบ (1 VU = 1 บัญชี) · เวลาที่ผู้ใช้จำลองหยุดระหว่างคลิก</td></tr>
+<tr><td>ล็อกอินกลาง (Zitadel)</td><td>ระบบล็อกอินที่ทุก product ใช้ร่วม</td></tr>
+<tr><td>สิทธิ์ (entitlement) · เพดาน (caps)</td><td>สิ่งที่ลูกค้าใช้ได้ตามแพ็กเกจและวันหมดอายุ · จำนวนสูงสุดที่ใช้ได้ เช่น จำนวนไลฟ์</td></tr>
+<tr><td>จำคำตอบ (cache)</td><td>ระบบอื่นเก็บคำตอบของ Hub ไว้ช่วงหนึ่ง ไม่ต้องถามทุกครั้ง</td></tr>
+<tr><td>Stub</td><td>ระบบปลอมที่ตอบแทนระบบภายนอกจริง ไม่ให้เสียเงินหรือส่งถึงคนจริง</td></tr>
+<tr><td>k6</td><td>เครื่องมือยิงโหลดที่ Dev ใช้เขียนสคริปต์</td></tr></table></div>
+<p class="mut">ที่มา: takra-hub <code>docs/prd.md</code> · <code>docs/epics.md</code> · <code>docs/epics-mvp2.md</code> · <code>docs/architecture.md</code> · <code>docs/deploy.md</code> · <code>docs/auth-setup.md</code> · โค้ดฝั่ง Live/Rerun/Insight/Post ที่เรียก Hub · TAKRA-583 · TKH-83 · TKH-308 · TKH-335 · ข้อมูลภายในของ DevOps ไม่อยู่ในหน้านี้</p>
+</main>
+<script>(function(){var n=document.querySelector(".menu");function f(){if(n)document.documentElement.style.setProperty("--menuh",n.offsetHeight+"px")}f();addEventListener("resize",f)})();</script>
+<script>(function(){
+var KEY="loadplan.results.hub.v1",D={};try{D=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var ST=[["","ยังไม่รัน"],["pass","ผ่าน"],["fail","ไม่ผ่าน"],["est","ค่าประมาณ"],["blk","รันไม่ได้/ส่งกลับ Dev"]];
+var rows=[].slice.call(document.querySelectorAll("table.res tr[data-k]"));
+rows.forEach(function(tr){
+  var s='<td><select data-f="st">'+ST.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")+'</select></td>'+
+    '<td><input data-f="val" placeholder="ค่าที่วัดได้"></td><td><input type="date" data-f="dt"></td>'+
+    '<td><input data-f="ver" placeholder="รุ่นสคริปต์"></td><td><input data-f="note" placeholder="หมายเหตุ/ตั๋วบั๊ก"></td>';
+  tr.insertAdjacentHTML("beforeend",s);
+  var d=D[tr.dataset.k]||{};tr.querySelectorAll("[data-f]").forEach(function(el){if(d[el.dataset.f]!==undefined)el.value=d[el.dataset.f]});paint(tr);
+});
+function paint(tr){var st=(D[tr.dataset.k]||{}).st||"";tr.className=st?"s-"+st:""}
+function sums(){var t={pass:0,fail:0,est:0,blk:0};rows.forEach(function(tr){var st=(D[tr.dataset.k]||{}).st;if(st)t[st]++});
+  document.getElementById("tot").textContent="รันแล้ว "+(t.pass+t.fail+t.est+t.blk)+"/"+rows.length+" · ผ่าน "+t.pass+" · ไม่ผ่าน "+t.fail+" · ค่าประมาณ "+t.est+" · รันไม่ได้ "+t.blk}
+document.addEventListener("input",function(e){var el=e.target,tr=el.closest&&el.closest("tr[data-k]");if(!tr||!el.dataset.f)return;var k=tr.dataset.k;D[k]=D[k]||{};D[k][el.dataset.f]=el.value;save();paint(tr);sums()});
+document.addEventListener("change",function(e){if(e.target.tagName==="SELECT")e.target.dispatchEvent(new Event("input",{bubbles:true}))});
+function q(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+document.getElementById("csv").onclick=function(){var lab={};ST.forEach(function(o){lab[o[0]]=o[1]});
+  var out=[["ระบบ","รหัส","สถานการณ์","สถานะ","ค่าที่วัดได้","วันที่รัน","รุ่นสคริปต์","หมายเหตุ"].map(q).join(",")];
+  rows.forEach(function(tr){var d=D[tr.dataset.k]||{};out.push(["takra-hub",tr.dataset.k,tr.children[1].textContent.trim(),lab[d.st||""],d.val,d.dt,d.ver,d.note].map(q).join(","))});
+  var b=new Blob(["﻿"+out.join("\n")],{type:"text/csv;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="loadtest-hub-results.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
+document.getElementById("clr").onclick=function(){if(!window.confirm("ล้างผลที่กรอกทั้งหมดในเบราว์เซอร์นี้?"))return;D={};save();rows.forEach(function(tr){tr.querySelectorAll("[data-f]").forEach(function(el){el.value=""});paint(tr)});sums()};
+sums();
+})();</script>
+</body></html>
