@@ -169,17 +169,17 @@ pre{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:
 </table></div>
 
 <h2 id="dec">9. เรื่องที่ต้องตัดสินก่อนเริ่มทดสอบ</h2>
-<div class="tw"><table><tr><th>#</th><th>ต้องตัดสิน</th><th>ผู้ตัดสิน</th><th>กระทบ</th><th>สถานะ</th></tr>
-<tr><td>D-1</td><td>ช่วงเวลารันบน UAT (นอกเวลาทำการ) · ใครเฝ้า production · ปุ่มหยุด · นัดไม่ซ้อนกับรอบของระบบอื่น</td><td>Owner + DevOps</td><td>ทุกชุด</td><td><span class="ok">UAT เท่านั้น 24 พ.ย.</span> <span class="wait">รอนัดเวลา</span></td></tr>
-<tr><td>D-2</td><td>จำนวนลูกค้าเป้า (รวมทุก product) สำหรับระดับ Growth และนิยาม "โหลดปกติ" ของเกณฑ์ตรวจ token &lt;200 ms</td><td>Owner + BA</td><td>B1 · B4 · C</td><td><span class="wait">รอตัดสิน</span></td></tr>
-<tr><td>D-3</td><td>อนุญาตยิงล็อกอินกลางที่ใช้ร่วมทุก product ไหม แค่ไหน ใครดูแล</td><td>DevOps + TL</td><td>B3 · D3</td><td><span class="wait">รอตัดสิน</span></td></tr>
-<tr><td>D-4</td><td>บน UAT ปิดหรือชี้ stub: Telegram · อีเมล · CRM · ค่าคอม · คีย์ AI ได้ไหม ใครทำ · สคริปต์ k6 อยู่ repo ไหน</td><td>TL + DevOps</td><td>C · D · แผนงาน</td><td><span class="wait">รอตัดสิน</span></td></tr>
-<tr><td>D-5</td><td>ข้อขัดแย้งในเอกสาร: ผ่อนผันหลังหมดอายุ (epics 7 วัน / PRD และโค้ด 0) · เวลารอล็อกโควตา (เอกสาร 3 วิ / โค้ด 1 วิ) · ซื้อซ้ำพร้อมกันได้รายการรอชำระซ้ำ ยอมรับได้ไหม</td><td>Owner + TL</td><td>C3 · C5</td><td><span class="wait">รอตัดสิน</span></td></tr>
-<tr><td>D-6</td><td>รับเกณฑ์ร่าง (หน้าอ่าน p95 &lt;500 ms · ล็อกอิน ≤3 วิ · สร้างรายการชำระ ≤3 วิ · แนบสลิป ≤5 วิ · error &lt;1%) ตามที่เสนอหรือปรับ</td><td>Owner + TL</td><td>ข้อ 6</td><td><span class="wait">รอตัดสิน</span></td></tr>
-<tr><td>D-7</td><td>ใครลงนามผล Go / No-Go · ทดสอบซ้ำก่อนแคมเปญใหญ่ทุกครั้ง หรือทุกไตรมาส</td><td>PO</td><td>แผนงาน</td><td><span class="wait">รอตัดสิน</span></td></tr>
-<tr><td>P-1</td><td>access log 14 วัน: รายชั่วโมง · แยกคนเปิดเว็บกับระบบอื่น · แยกเส้นทาง · 429/5xx · จำนวนลูกค้าล่าสุดแยก product</td><td>DevOps · BA</td><td>ข้อ 3 ทั้งหมด</td><td><span class="wait">เตรียมก่อนขั้น 2</span></td></tr>
-<tr><td>P-2</td><td>ค่าล็อกบัญชีของล็อกอินกลาง · ทางยิง (ผ่าน Cloudflare หรือตรงที่เครื่อง)</td><td>DevOps</td><td>B3 · ทุกชุด</td><td><span class="wait">เตรียมก่อนขั้น 2</span></td></tr>
-<tr><td>P-3</td><td>เปิดตั๋ว Jira ของงานโหลดเทส Hub (TKH)</td><td>BA</td><td>การติดตามงาน</td><td><span class="wait">เตรียมก่อนขั้น 2</span></td></tr>
+<div class="tw"><table><tr><th>#</th><th>ต้องตัดสิน</th><th>ผู้ตัดสิน</th><th>ใครในทีมเรา</th><th>กระทบ</th><th>สถานะ</th></tr>
+<tr><td>D-1</td><td>ช่วงเวลารันบน UAT (นอกเวลาทำการ) · ใครเฝ้า production · ปุ่มหยุด · นัดไม่ซ้อนกับรอบของระบบอื่น</td><td>Owner + DevOps</td><td>BA + Lead Dev</td><td>ทุกชุด</td><td><span class="ok">UAT เท่านั้น 24 พ.ย.</span> <span class="wait">รอนัดเวลา</span></td></tr>
+<tr><td>D-2</td><td>จำนวนลูกค้าเป้า (รวมทุก product) สำหรับระดับ Growth และนิยาม "โหลดปกติ" ของเกณฑ์ตรวจ token &lt;200 ms</td><td>Owner + BA</td><td>BA</td><td>B1 · B4 · C</td><td><span class="wait">รอตัดสิน</span></td></tr>
+<tr><td>D-3</td><td>อนุญาตยิงล็อกอินกลางที่ใช้ร่วมทุก product ไหม แค่ไหน ใครดูแล</td><td>DevOps + TL</td><td>Lead Dev</td><td>B3 · D3</td><td><span class="wait">รอตัดสิน</span></td></tr>
+<tr><td>D-4</td><td>บน UAT ปิดหรือชี้ stub: Telegram · อีเมล · CRM · ค่าคอม · คีย์ AI ได้ไหม ใครทำ · สคริปต์ k6 อยู่ repo ไหน</td><td>TL + DevOps</td><td>Lead Dev</td><td>C · D · แผนงาน</td><td><span class="wait">รอตัดสิน</span></td></tr>
+<tr><td>D-5</td><td>ข้อขัดแย้งในเอกสาร: ผ่อนผันหลังหมดอายุ (epics 7 วัน / PRD และโค้ด 0) · เวลารอล็อกโควตา (เอกสาร 3 วิ / โค้ด 1 วิ) · ซื้อซ้ำพร้อมกันได้รายการรอชำระซ้ำ ยอมรับได้ไหม</td><td>Owner + TL</td><td>BA + Lead Dev</td><td>C3 · C5</td><td><span class="wait">รอตัดสิน</span></td></tr>
+<tr><td>D-6</td><td>รับเกณฑ์ร่าง (หน้าอ่าน p95 &lt;500 ms · ล็อกอิน ≤3 วิ · สร้างรายการชำระ ≤3 วิ · แนบสลิป ≤5 วิ · error &lt;1%) ตามที่เสนอหรือปรับ</td><td>Owner + TL</td><td>BA + Lead Dev</td><td>ข้อ 6</td><td><span class="wait">รอตัดสิน</span></td></tr>
+<tr><td>D-7</td><td>ใครลงนามผล Go / No-Go · ทดสอบซ้ำก่อนแคมเปญใหญ่ทุกครั้ง หรือทุกไตรมาส</td><td>PO</td><td>BA</td><td>แผนงาน</td><td><span class="wait">รอตัดสิน</span></td></tr>
+<tr><td>P-1</td><td>access log 14 วัน: รายชั่วโมง · แยกคนเปิดเว็บกับระบบอื่น · แยกเส้นทาง · 429/5xx · จำนวนลูกค้าล่าสุดแยก product</td><td>DevOps · BA</td><td>Lead Dev + BA</td><td>ข้อ 3 ทั้งหมด</td><td><span class="wait">เตรียมก่อนขั้น 2</span></td></tr>
+<tr><td>P-2</td><td>ค่าล็อกบัญชีของล็อกอินกลาง · ทางยิง (ผ่าน Cloudflare หรือตรงที่เครื่อง)</td><td>DevOps</td><td>Lead Dev</td><td>B3 · ทุกชุด</td><td><span class="wait">เตรียมก่อนขั้น 2</span></td></tr>
+<tr><td>P-3</td><td>เปิดตั๋ว Jira ของงานโหลดเทส Hub (TKH)</td><td>BA</td><td>BA</td><td>การติดตามงาน</td><td><span class="wait">เตรียมก่อนขั้น 2</span></td></tr>
 </table></div>
 
 <h2 id="plan">10. ลำดับงานและผู้รับผิดชอบ</h2>
