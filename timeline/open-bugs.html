@@ -124,7 +124,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 <body>
 <div class="wrap">
   <h1>บั๊กค้างรอบส่งงาน</h1>
-  <p class="sub">บั๊กที่ยังไม่ปิดจากทุกโปรเจกต์ใน Jira แยกตามรอบส่ง แล้วแยกตามผู้รับผิดชอบ · ในแต่ละคนเรียงตามขั้นที่ลูกค้าเจอใน user journey · ข้อมูล ณ 30 พ.ย. 2026 09:00 น. (อัปเดตอัตโนมัติ 09:00 / 13:00 หรือกดปุ่มดึงข้อมูลจาก Jira)</p>
+  <p class="sub">บั๊กที่ยังไม่ปิดจากทุกโปรเจกต์ใน Jira แยกตามรอบส่ง แล้วแยกตามผู้รับผิดชอบ · ในแต่ละคนเรียงตามขั้นที่ลูกค้าเจอใน user journey · ข้อมูล ณ 30 พ.ย. 2026 13:00 น. (อัปเดตอัตโนมัติ 09:00 / 13:00 หรือกดปุ่มดึงข้อมูลจาก Jira)</p>
   <div class="sync"><button type="button" class="f" id="sync">ดึงข้อมูลจาก Jira</button><span id="syncat"></span><span id="syncmsg" role="status"></span></div>
   <div class="proj" id="fj" role="group" aria-label="โปรเจกต์"></div>
   <div class="tot" id="tot"></div>
@@ -201,10 +201,8 @@ const ROWS = [
 ["16-OCT", "James", "TI-537", "Medium", "TAKRA Insight - รายงานประจำวัน: ไม่มีอินเทอร์เน็ตแล้วป้ายเงียบ ไม่บอกผู้ใช้ว่าทำไมรายงานไม่มา", "To Do"],
 ["16-OCT", "James", "TI-538", "Medium", "TAKRA Insight - รายงานประจำวัน: เริ่มเตรียมรายงานทั้งที่ยังบันทึกไลฟ์อยู่", "To Do"],
 ["23-OCT", "James", "TI-539", "Low", "TAKRA Insight - รายงานประจำวัน: ลบไลฟ์ที่อยู่ในรายงานแล้วไม่เตรียมรายงานใหม่ทันที", "To Do"],
-["30-OCT", "James", "TI-553", "Medium", "[P2][M1][backend] tripwire tenant-binding ไม่จับ route เดิมที่แก้ไปอ่าน tenant จาก body ผ่าน computed key / key ใน const / rest-destructure ⇒ tenant-binding.spec ยังเขียว 72/72 (พบตอน re-test TI-400)", "IN REVIEW"],
 ["16-OCT", "James", "TI-555", "Medium", "TAKRA Insight - (Windows) รายงานประจำวัน: อ่านความยินยอมจากคลาวด์ไม่ได้แล้วป้ายเงียบ ไม่บอกผู้ใช้ว่าทำไมรายงานไม่มา (เกิดซ้ำ TI-537 บน Windows)", "To Do"],
 ["23-OCT", "James", "TI-556", "Low", "TAKRA Insight - (Windows) รายงานประจำวัน: ลบไลฟ์ที่อยู่ในรายงานแล้วไม่เตรียมรายงานใหม่ทันที (เกิดซ้ำ TI-539 บน Windows)", "To Do"],
-["16-OCT", "James", "TI-565", "Medium", "TAKRA Insight - แชนแนลที่ติดตาม: ยิง probe สถานะติดกันสูงสุด 30 ช่อง TikTok ตอบ 403 ตัวท้ายชุด → ติดตาม 35 ช่อง มี 16 ช่อง (46%) ไม่เคยได้สถานะใน 2 รอบ", "IN REVIEW"],
 ["2-OCT", "Hope", "TAK-564", "Medium", "[MVP2] ค้นหาแชท Telegram แม่นยำไม่พอ — ช่อง (channel) มองไม่เห็น · แจ้ง \"มี webhook\" ผิด · poll ค้างไม่ถูกยกเลิก", "IN REVIEW"],
 ["2-OCT", "Hope", "TAK-570", "Medium", "📌 [Bug / Performance] TAKRA Rerun: สตรีมไลฟ์มีอาการกระตุกเป็นบางช่วง (Intermittent Streaming Lag)", "To Do"],
 ["2-OCT", "Berm", "TAK-576", "High", "ลูกค้าตอบแชทในช่องแชทของระบบแล้วไม่แสดงผล (chat ขาเข้าไม่ขึ้นในแอป)", "To Do"],
@@ -307,9 +305,9 @@ const ROWS = [
 ["23-OCT", "No", "TKH-289", "High", "[Defect][FE] /admin/billing — บันทึกอัตรา VAT ทับของคนอื่นเงียบ ๆ คำเตือน superseded ไม่มีทางยิง (dead path)", "To Do"],
 ["ยังไม่มีรอบ", "No", "TAKRA-1532", "Medium", "Desktop: จบไลฟ์แล้วกดเมนูจากหน้าเริ่มไลฟ์ยังเด้งหน้าต่างซ้อน", "READY TO TEST"],
 ["ยังไม่มีรอบ", "Boat", "TAKRA-1550", "High", "[Defect][FE][BE][Electron] ทดสอบฉากข้ามประโยคที่เรนเดอร์ไม่สำเร็จและไม่มี ducking เพลงพื้นหลัง · เพิ่มการปรับระดับ ducking ต่อไลฟ์ (ค่าเริ่มต้น 30%)", "READY TO TEST"],
-["ยังไม่มีรอบ", "Boat", "TAKRA-1561", "High", "[Defect][FE][BE][Electron] ข้อผิดพลาดของตัวเรนเดอร์/เสียงอ่านไม่ออก: ไม่รู้ว่าตัวเรนเดอร์พร้อมหรือยัง · error ดิบของ Electron · \"เช็คสถานะไม่ได้\" ไม่บอกเหตุ · ทดสอบฉากขึ้น \"tts 503\"", "To Do"],
-["30-OCT", "Gong", "TKRD-439", "Medium", "[เช็คจอ] ปิด \"เปิดให้ลูกค้าเห็นข้อมูลจอ\" แต่เปิดเช็คจอไว้ — เมนูและหน้าเช็คจอยังเปิดได้ แต่กดตรวจสอบแล้วได้ 503", "To Do"],
-["30-OCT", "Gong", "TKRD-440", "Low", "[หลังบ้าน › โปรโมชั่น] สร้างโค้ดส่วนลดรหัสซ้ำ ขึ้นข้อความของ \"รหัสโปรโมชั่น\" แทน \"โค้ดส่วนลด\"", "To Do"],
+["ยังไม่มีรอบ", "Boat", "TAKRA-1561", "High", "[Defect][FE][BE][Electron] ข้อผิดพลาดของตัวเรนเดอร์/เสียงอ่านไม่ออก: ไม่รู้ว่าตัวเรนเดอร์พร้อมหรือยัง · error ดิบของ Electron · \"เช็คสถานะไม่ได้\" ไม่บอกเหตุ · ทดสอบฉากขึ้น \"tts 503\"", "In Progress"],
+["30-OCT", "Gong", "TKRD-439", "Medium", "[เช็คจอ] ปิด \"เปิดให้ลูกค้าเห็นข้อมูลจอ\" แต่เปิดเช็คจอไว้ — เมนูและหน้าเช็คจอยังเปิดได้ แต่กดตรวจสอบแล้วได้ 503", "IN REVIEW"],
+["30-OCT", "Gong", "TKRD-440", "Low", "[หลังบ้าน › โปรโมชั่น] สร้างโค้ดส่วนลดรหัสซ้ำ ขึ้นข้อความของ \"รหัสโปรโมชั่น\" แทน \"โค้ดส่วนลด\"", "IN REVIEW"],
 ["30-OCT", "Gong", "TKRD-442", "Low", "[ชำระเงิน › ขอใบเสร็จ] ชื่อยาวเกิน 200 ตัวอักษร ขึ้น \"กรุณากรอกชื่อ\" ทั้งที่กรอกชื่อแล้ว", "IN REVIEW"],
 ["30-OCT", "Gong", "TKRD-443", "Low", "[CI] index.spec.tsx \"mounts น่าสนใจ as the last block, below the watched section\" ผ่านเสมอ — เทียบกับหัวข้อที่ถูกถอดออกจากหน้าหลักแล้ว", "IN REVIEW"],
 ["ยังไม่มีรอบ", "No", "TAKRA-1579", "Medium", "[Defect][Electron] แคชคลิปเพดาน 5 GB เล็กเกินสำหรับ MuseTalk — ฉากที่เตรียมครบแล้วกลับไปเรนเดอร์ใหม่หลังไลฟ์", "READY TO TEST"],
@@ -426,6 +424,9 @@ const ROWS = [
 ["ยังไม่มีรอบ", "Boat", "TAKRA-1927", "Low", "[Defect][FE] การ์ดสลับฉาก \"รอมาแล้ว\" ค้าง 0:00 ช่วงแรกหลังกดสลับ/แทรก", "In Progress"],
 ["ยังไม่มีรอบ", "Boat", "TAKRA-1928", "High", "[Defect][Electron] ไลฟ์ถูกตัดหลังสลับฉาก เพราะการ์ดจอหน่วยความจำเต็มจนตัวเรนเดอร์ล้มค้าง (CUDA out of memory) + ภาพอวาตาร์ค้างแต่เสียงยังพูด", "To Do"],
 ["ยังไม่มีรอบ", "James", "TI-798", "Medium", "[Defect][FE][Electron] แจ้งเตือน \"กิน\" ไม่ขึ้นตอนคนไลฟ์กินขนมจริง แต่เตือนผิดตอนไม่ได้กิน (ตัวตรวจจับ COCO มองไม่เห็นขนมในมือ)", "In Progress"],
+["ยังไม่มีรอบ", "Mae", "TAK-1044", "Medium", "[FE] ข้อความในแอปยังชี้ไปแท็บชื่อเก่าที่ไม่มีแล้วหลังรีดีไซน์ (TAK-979) — «แท็บวิดีโอ» «แท็บจัดฉาก» «แท็บโอเวอร์เลย์» «ตารางปัก» «ถามตอบ» 8 จุด", "To Do"],
+["ยังไม่มีรอบ", "Boat", "TAKRA-1943", "Medium", "[Defect][FE][BE] แก้สคริปต์แล้วร่างไลฟ์ไม่อัปเดต — Studio เขียนสคริปต์เก่าทับกลับ และหน้าร่างไลฟ์ไม่มีปุ่ม \"อัปเดตสคริปต์\"", "In Progress"],
+["ยังไม่มีรอบ", "Gong", "TKRD-610", "Medium", "[Bug][FE] ค้นหา: ลูกค้าที่ไม่เคยเลือก \"แสดง\" ยังได้ผลค้นหาจำนวนเดิมหลังแพ็กเกจเปลี่ยน (แพ็กเกจ 100 แถว ได้ 30)", "To Do"],
 ];
 // Projects: the Jira key prefix decides the project, so rows from another project
 // show up here as soon as they are added to ROWS. Add a line to PROJECTS to give it a name.
@@ -504,7 +505,7 @@ ROWS.forEach(r=>{const s=JOURNEY[r[2]]; r[7]=s?s:(r[2].startsWith("TAKRA-")?99:0
 const scCls=v=>v===SCOPE_LABEL.ui?"c-ui":v===SCOPE_LABEL.sys?"c-sys":"c-tool";
 
 // เวลาที่ดึงจาก Jira ล่าสุดรายโปรเจกต์ — ตัวซิงก์ (update_open_bugs.py) เขียนบรรทัดนี้เอง ต้องอยู่บรรทัดเดียว
-const SYNCED = {"TAKRA": "30 พ.ย. 2026 09:00", "TI": "30 พ.ย. 2026 09:00", "TAK": "30 พ.ย. 2026 09:00", "TKRD": "30 พ.ย. 2026 09:00", "TF": "30 พ.ย. 2026 09:00", "TKH": "30 พ.ย. 2026 09:00"};
+const SYNCED = {"TAKRA": "30 พ.ย. 2026 13:00", "TI": "30 พ.ย. 2026 13:00", "TAK": "30 พ.ย. 2026 13:00", "TKRD": "30 พ.ย. 2026 13:00", "TF": "30 พ.ย. 2026 13:00", "TKH": "30 พ.ย. 2026 13:00"};
 const PROJECTS={
   TAKRA:{name:"Takra AI", jira:"https://kitdi.atlassian.net"},
   TI:{name:"Takra Insight", jira:"https://kitdi.atlassian.net"},
